@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iván López-Díaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal academic site, sober and confident
+   IDEA a parliament seat chart: the field he studies, every seat a vote
+   PICTURE a wide hemicycle of seats across the first band, filling in on load
+   COLOUR white ground, emerald field, pale pink support, black ink
+   TYPE Schibsted Grotesk 800 for display, Schibsted Grotesk for text
+   LAYOUT name across the top of the emerald band, hemicycle full width beneath; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--soft:light-dark(#4a4f4c,#a9bdb2);--em:#00a86b;--emd:light-dark(#007a4d,#3fd39a);--pk:light-dark(#ffd6e0,#4a2a33);--line:light-dark(#e3e6e4,#17352a);--card:light-dark(#f6f8f7,#0a2018)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--emd)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;letter-spacing:-.02em}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--emd)}
+.hero{background:var(--em);color:#04140d;padding-bottom:0}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.035em;margin:0;font-weight:800;text-wrap:balance}
+.hero .sub{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;margin-top:20px;align-items:end}
+.hero p{margin:0;font-size:clamp(17px,1.8vw,21px);line-height:1.45;max-width:38ch}
+.hero .meta{font-size:15px;line-height:1.5}
+.hero .meta div{border-top:1px solid #04140d40;padding:8px 0}
+.fig{position:relative;height:clamp(180px,26vw,330px);margin-top:28px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.seat{transform-box:fill-box;transform-origin:center;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@media(prefers-reduced-motion:reduce){.seat{animation:none}}
+h2{font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.lead{font-size:18px;max-width:62ch;margin:0 0 14px}
+.lines{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.lines li{padding:14px 0;border-bottom:1px solid var(--line)}
+.lines span{color:var(--soft);font-size:15px;display:block}
+.pink{background:var(--pk)}
+.pubs{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.pubs li{background:var(--bg);padding:18px 20px;border-radius:6px}
+.pubs .y{font-weight:800;color:var(--emd);margin-right:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg);margin-left:6px;vertical-align:2px}
+.chk{color:#c2185b;font-weight:700;font-size:14px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filters button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.feed{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink);margin-left:6px}
+.feed li{position:relative;padding:0 0 26px 26px}
+.feed li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
+.feed time{font-size:14px;color:var(--soft);white-space:nowrap}
+.src{font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--c);color:#fff;margin-left:8px}
+.feed h3 a{color:var(--ink);text-decoration-color:var(--c);text-underline-offset:3px}
+.feed p{margin:4px 0 0;color:var(--soft);font-size:15px;max-width:60ch}
+.feed .tw{color:var(--ink);font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+.xcard{border:1.5px dashed var(--soft);border-radius:6px;padding:16px 18px;background:var(--card)}
+.xcard h3{font-size:17px}
+.empty{color:var(--soft)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.links a{display:block;padding:16px 18px;border:1.5px solid var(--ink);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700;min-height:44px}
+.links a:hover{background:var(--em);color:#04140d;border-color:var(--em)}
+.links small{display:block;font-weight:400;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.links a:hover small{color:#04140d}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:760px){.two,.hero .sub{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul{gap:2px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap"><b>Iván López-Díaz</b>
+<ul><li><a href="#investigacion">Investigación</a></li><li><a href="#publicaciones">Publicaciones</a></li><li><a href="#divulgacion">Divulgación</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+<h1>Iván López-Díaz</h1>
+<div class="sub">
+<p>Investigo cómo votan los latinoamericanos y por qué: comportamiento electoral, confianza institucional y apoyo a la democracia, con datos de encuesta comparados.</p>
+<div class="meta">
+<div>Doctorando en la Universidad Autónoma de Madrid</div>
+<div>Estancia en la Universidad Jagellónica, Cracovia</div>
+<div>Analista en IGADI y El Tablero</div>
+</div>
+</div>
+<div class="fig" aria-hidden="true"><svg id="hemi"></svg></div>
+</div></header>
+
+<section class="band" id="investigacion"><div class="wrap two">
+<div>
+<h2>Datos de encuesta para entender el voto en América Latina</h2>
+<p class="lead">Mi trabajo combina grandes encuestas comparadas, sobre todo Latinobarómetro y LAPOP, con modelos de regresión para explicar decisiones de voto y actitudes hacia la democracia.</p>
+<p class="lead">En la tesis doctoral analizo el voto al oficialismo en Argentina entre 2003 y 2023, a lo largo de seis ciclos de elecciones presidenciales. En paralelo, comparo América Latina con Europa y escribo análisis de coyuntura para el público general.</p>
+</div>
+<ul class="lines">
+<li><h3>Voto al oficialismo en Argentina, 2003-2023</h3><span>Tesis doctoral · Programa de Doctorado en Derecho, Gobierno y Políticas Públicas (UAM)</span></li>
+<li><h3>Satisfacción con la democracia</h3><span>Economía, seguridad y voto al gobierno en el Cono Sur, la región andina y Centroamérica</span></li>
+<li><h3>Voto nulo, en blanco y antisistema</h3><span>Desconfianza institucional y voto obligatorio en 17 países</span></li>
+<li><h3>América Latina y Europa comparadas</h3><span>Latinobarómetro y Eurobarómetro frente a frente</span></li>
+</ul>
+</div></section>
+
+<section class="band pink" id="publicaciones"><div class="wrap">
+<h2>Publicaciones</h2>
+<ul class="pubs">
+<li><span class="y">2025</span>Mila-Maldonado, J. A., López-Díaz, I., Mila-Maldonado, A. y López-López, P. C. «Satisfacción con la democracia y el rol del voto joven en Argentina y Brasil». En <i>Política, comunicación y derechos en la era digital</i> (vol. 1, pp. 325-346). Tirant lo Blanch.</li>
+<li><span class="y">2024</span>Mila-Maldonado, A. y López-Díaz, I. «Seguridad, migración y satisfacción con la democracia en América Latina: el caso de los países andinos». <i>RIPS: Revista de Investigaciones Políticas y Sociológicas</i>, 23(1). <a href="https://doi.org/10.15304/rips.23.1.9868">doi.org/10.15304/rips.23.1.9868</a></li>
+</ul>
+<p class="note">Lista completa y citas en <a href="https://scholar.google.com/citations?user=rJq8xccAAAAJ">Google Scholar</a> y <a href="https://orcid.org/0000-0002-6633-4754">ORCID</a>.</p>
+</div></section>
+
+<section class="band" id="divulgacion"><div class="wrap">
+<h2>Lo último: análisis y posts</h2>
+<div class="filters" role="group" aria-label="Filtrar por origen">
+<button type="button" id="f-all" data-f="all" aria-pressed="true">Todo</button>
+<button type="button" id="f-tab" data-f="tab" aria-pressed="false">El Tablero</button>
+<button type="button" id="f-iga" data-f="iga" aria-pressed="false">IGADI</button>
+<button type="button" id="f-x" data-f="x" aria-pressed="false">X</button>
+</div>
+<ul class="feed" id="feed"></ul>
+<p class="note" id="upd">Se actualiza automáticamente cada día.</p>
+</div></section>
+
+<section class="band pink" id="contacto"><div class="wrap">
+<h2>Contacto y perfiles</h2>
+<ul class="links">
+<li><a href="https://x.com/Ivan_LopezDiaz">X<small>@Ivan_LopezDiaz</small></a></li>
+<li><a href="https://www.linkedin.com/in/ivan-lopez-diaz">LinkedIn<small>linkedin.com/in/ivan-lopez-diaz</small></a></li>
+<li><a href="https://orcid.org/0000-0002-6633-4754">ORCID<small>0000-0002-6633-4754</small></a></li>
+<li><a href="https://scholar.google.com/citations?user=rJq8xccAAAAJ">Google Scholar<small>Publicaciones y citas</small></a></li>
+<li><a href="https://www.researchgate.net/profile/Ivan-Lopez-Diaz">ResearchGate<small>Ivan-Lopez-Diaz</small></a></li>
+<li><a href="https://uam.academia.edu/Iv%C3%A1nL%C3%B3pezD%C3%ADaz">Academia.edu<small>uam.academia.edu</small></a></li>
+<li><a href="mailto:investigador.ivanlopezdiaz@gmail.com">Correo<small>investigador.ivanlopezdiaz@gmail.com</small></a></li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">© 2026 Iván López-Díaz · Cracovia</div></footer>
+
+<script>
+{
+const C={tab:"#00a86b",iga:"#1f5fbf",x:"#0b0b0b"};
+const N={tab:"El Tablero",iga:"IGADI",x:"X"};
+// Copia de seguridad: se usa solo si data/feed.json no carga (por ejemplo, al abrir el archivo en local)
+let items=[
+{s:"tab",d:"2026-11-22",t:"¿Qué provincias decidirán la mayoría? | Elecciones 29N",u:"https://eltableropol.es/que-provincias-decidiran-la-mayoria-elecciones-29n/"},
+{s:"iga",d:"2026-11-19",t:"Un consenso con notas ao pé: XXX Cumio Iberoamericano de Madrid",u:"https://www.igadi.gal/analise/un-consenso-con-notas-ao-pe-xxx-cumio-iberoamericano-de-madrid/",p:"Análise en galego"},
+{s:"tab",d:"2026-11-09",t:"¿Cómo votarán los latinoamericanos en España? | Elecciones 29N",u:"https://eltableropol.es/como-votaran-los-latinoamericanos-en-espana-elecciones-29n/"},
+{s:"iga",d:"2026-11-06",t:"A volta que ninguén anticipara: 2ª volta nas eleccións presidenciais do Brasil",u:"https://www.igadi.gal/analise/a-volta-que-ninguen-anticipara-2a-volta-nas-eleccions-presidenciais-do-brasil/",p:"Análise en galego"},
+{s:"tab",d:"2026-10-11",t:"¿Por qué unas protestas salvan democracias y otras no?",u:"https://eltableropol.es/por-que-unas-protestas-salvan-democracias-y-otras-no/"}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+const feed=document.getElementById("feed");
+const xcard=`<li style="--c:${C.x}"><div class="xcard"><h3>Posts de @Ivan_LopezDiaz</h3>Los últimos posts se cargarán aquí en la próxima actualización diaria. Mientras, puedes leerlos en <a href="https://x.com/Ivan_LopezDiaz">x.com/Ivan_LopezDiaz</a>.</div></li>`;
+const row=i=>i.s==="x"
+?`<li style="--c:${C.x}"><time datetime="${esc(i.d)}">${esc(fmt(i.d))}</time><span class="src">X</span><p class="tw">${esc(i.t)}</p><p><a href="${esc(i.u)}">Ver en X</a></p></li>`
+:`<li style="--c:${C[i.s]||"#888"}"><time datetime="${esc(i.d)}">${esc(fmt(i.d))}</time><span class="src">${esc(N[i.s]||i.s)}</span><h3><a href="${esc(i.u)}">${esc(i.t)}</a></h3>${i.p?`<p>${esc(i.p)}</p>`:""}</li>`;
+const render=f=>{
+const list=items.filter(i=>f==="all"||i.s===f).sort((a,b)=>b.d.localeCompare(a.d));
+const hasX=items.some(i=>i.s==="x");
+let h=(!hasX&&(f==="all"||f==="x"))?xcard:"";
+h+=list.map(row).join("");
+feed.innerHTML=h||`<li class="empty">Nada por aquí todavía.</li>`;
+};
+let cur="all";
+try{cur=localStorage.getItem("ild-f")||"all"}catch(e){}
+const btns=[...document.querySelectorAll(".filters button")];
+const set=f=>{cur=f;btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));render(f);try{localStorage.setItem("ild-f",f)}catch(e){}};
+btns.forEach(b=>b.addEventListener("click",()=>set(b.dataset.f)));
+set(cur);
+fetch("data/feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+if(Array.isArray(j.items)&&j.items.length){items=j.items;render(cur);}
+if(j.updated){const u=document.getElementById("upd");u.textContent="Actualizado el "+fmt(String(j.updated).slice(0,10))+".";}
+}).catch(()=>{});
+
+const s=document.getElementById("hemi");
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const cx=W/2,cy=H,R=Math.min(W/2-8,H-8),rows=W<520?6:9,r0=R*0.34;
+const pal=["#04140d","#ffd6e0","#ffffff","#007a4d"];
+let out="",k=0;
+for(let i=0;i<rows;i++){
+const rad=r0+(R-r0)*(i+.5)/rows,n=Math.round(Math.PI*rad/((R-r0)/rows*1.05));
+const sz=(R-r0)/rows*0.36;
+for(let j=0;j<n;j++){
+const a=Math.PI-(Math.PI*(j+.5)/n),x=cx+rad*Math.cos(a),y=cy-rad*Math.sin(a);
+const g=Math.floor((Math.PI-a)/Math.PI*4.0001);
+out+=`<circle class="seat" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sz.toFixed(1)}" fill="${pal[Math.min(g,3)]}" style="animation-delay:${(k++*4)%900}ms"/>`;
+}}
+s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
