@@ -141,12 +141,13 @@ def main():
     # Las entradas manuales mandan: si la URL coincide, sustituyen a la descargada.
     merged = {}
     for i in articles + posts + manual:
-        if i.get("u") and i.get("d"):
-            merged[i["u"].rstrip("/")] = i
-    items = sorted(merged.values(), key=lambda i: i["d"], reverse=True)
+        if i.get("d") and (i.get("u") or i.get("t")):
+            merged[(i.get("u") or i["t"]).rstrip("/")] = i
+    sk = lambda i: i["d"] + ("-01-01" if i.get("y") else "")
+    items = sorted(merged.values(), key=sk, reverse=True)
     arts = [i for i in items if i["s"] != "x"][: int(cfg.get("max_articles", 80))]
     xs = [i for i in items if i["s"] == "x"]
-    items = sorted(arts + xs, key=lambda i: i["d"], reverse=True)
+    items = sorted(arts + xs, key=sk, reverse=True)
 
     if items == old:
         print("Sin cambios.")
