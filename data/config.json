@@ -1,0 +1,11 @@
+{
+  "_nota": "Fuentes que lee el script cada día. Si una falla, se salta y se conserva lo anterior.",
+  "x_username": "Ivan_LopezDiaz",
+  "x_user_id": "",
+  "x_max_posts": 10,
+  "rss": [
+    {"s": "tab", "url": "https://eltableropol.es/author/ivan-lopez-diaz/feed/", "author_filter": ""},
+    {"s": "iga", "url": "https://www.igadi.gal/feed/", "author_filter": "López-Díaz", "subtitle": "Análise en galego"}
+  ],
+  "max_articles": 80
+}

@@ -1,0 +1,10 @@
+{
+  "_nota": "Entradas añadidas a mano. El script las mezcla siempre con lo que descarga. Añade aquí las piezas que no salgan en ningún RSS. Campos: s (tab, iga o x), d (AAAA-MM-DD), t (título), u (enlace), p (subtítulo opcional).",
+  "items": [
+    {"s": "tab", "d": "2026-11-22", "t": "¿Qué provincias decidirán la mayoría? | Elecciones 29N", "u": "https://eltableropol.es/que-provincias-decidiran-la-mayoria-elecciones-29n/"},
+    {"s": "iga", "d": "2026-11-19", "t": "Un consenso con notas ao pé: XXX Cumio Iberoamericano de Madrid", "u": "https://www.igadi.gal/analise/un-consenso-con-notas-ao-pe-xxx-cumio-iberoamericano-de-madrid/", "p": "Análise en galego"},
+    {"s": "tab", "d": "2026-11-09", "t": "¿Cómo votarán los latinoamericanos en España? | Elecciones 29N", "u": "https://eltableropol.es/como-votaran-los-latinoamericanos-en-espana-elecciones-29n/"},
+    {"s": "iga", "d": "2026-11-06", "t": "A volta que ninguén anticipara: 2ª volta nas eleccións presidenciais do Brasil", "u": "https://www.igadi.gal/analise/a-volta-que-ninguen-anticipara-2a-volta-nas-eleccions-presidenciais-do-brasil/", "p": "Análise en galego"},
+    {"s": "tab", "d": "2026-10-11", "t": "¿Por qué unas protestas salvan democracias y otras no?", "u": "https://eltableropol.es/por-que-unas-protestas-salvan-democracias-y-otras-no/"}
+  ]
+}
