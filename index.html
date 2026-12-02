@@ -306,5 +306,26 @@ if(Array.isArray(j.items)&&j.items.length){items=j.items;render();}
   });
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e2132eb599945d89e6cb9422fa20f14"}'></script><!-- End Cloudflare Web Analytics -->
+<script data-goatcounter="https://drnight96.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// Estadísticas (GoatCounter): cuenta como «eventos» las descargas del CV, los clics en enlaces y los botones de año
+document.addEventListener("click",function(e){
+  var el=e.target.closest("a,button,summary");if(!el)return;
+  var path=null,title=(el.textContent||el.title||"").trim().slice(0,120);
+  if(el.tagName==="A"){
+    var h=el.getAttribute("href")||"";
+    if(/\.pdf$/i.test(h))path="descarga-cv";
+    else if(h.indexOf("mailto:")===0)path="correo";
+    else if(/^https?:/i.test(h)&&el.hostname!==location.hostname)path="enlace-"+el.hostname.replace(/^www\./,"");
+    if(!title)title=el.title||h;
+  }else if(el.dataset&&el.dataset.y){
+    var c=el.closest("section[id]");path="año-"+(c?c.id:"")+"-"+el.dataset.y;
+  }else if(el.tagName==="SUMMARY"){
+    var s2=el.closest("section[id],div.block[id]");path="ver-mas-"+(s2?s2.id:"");
+  }
+  if(path&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true});
+},true);
+</script>
 </body>
 </html>
