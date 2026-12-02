@@ -1,10 +1,130 @@
 {
-  "_nota": "Entradas añadidas a mano. El script las mezcla siempre con lo que descarga. Añade aquí las piezas que no salgan en ningún RSS. Campos: s (tab, iga o x), d (AAAA-MM-DD), t (título), u (enlace), p (subtítulo opcional).",
-  "items": [
-    {"s": "tab", "d": "2026-11-22", "t": "¿Qué provincias decidirán la mayoría? | Elecciones 29N", "u": "https://eltableropol.es/que-provincias-decidiran-la-mayoria-elecciones-29n/"},
-    {"s": "iga", "d": "2026-11-19", "t": "Un consenso con notas ao pé: XXX Cumio Iberoamericano de Madrid", "u": "https://www.igadi.gal/analise/un-consenso-con-notas-ao-pe-xxx-cumio-iberoamericano-de-madrid/", "p": "Análise en galego"},
-    {"s": "tab", "d": "2026-11-09", "t": "¿Cómo votarán los latinoamericanos en España? | Elecciones 29N", "u": "https://eltableropol.es/como-votaran-los-latinoamericanos-en-espana-elecciones-29n/"},
-    {"s": "iga", "d": "2026-11-06", "t": "A volta que ninguén anticipara: 2ª volta nas eleccións presidenciais do Brasil", "u": "https://www.igadi.gal/analise/a-volta-que-ninguen-anticipara-2a-volta-nas-eleccions-presidenciais-do-brasil/", "p": "Análise en galego"},
-    {"s": "tab", "d": "2026-10-11", "t": "¿Por qué unas protestas salvan democracias y otras no?", "u": "https://eltableropol.es/por-que-unas-protestas-salvan-democracias-y-otras-no/"}
-  ]
+ "_nota": "Entradas añadidas a mano. El script las mezcla siempre con lo que descarga. Añade aquí las piezas que no salgan en ningún RSS. Campos: s (tab, iga o x), d (AAAA-MM-DD), t (título), u (enlace), p (subtítulo opcional).",
+ "items": [
+  {
+   "s": "tab",
+   "d": "2026-11-22",
+   "t": "¿Qué provincias decidirán la mayoría? | Elecciones 29N",
+   "u": "https://eltableropol.es/que-provincias-decidiran-la-mayoria-elecciones-29n/",
+   "c": "es"
+  },
+  {
+   "s": "iga",
+   "d": "2026-11-19",
+   "t": "Un consenso con notas ao pé – XXX Cumio Iberoamericano de Madrid",
+   "u": "https://www.igadi.gal/analise/un-consenso-con-notas-ao-pe-xxx-cumio-iberoamericano-de-madrid/",
+   "c": "es"
+  },
+  {
+   "s": "tab",
+   "d": "2026-11-09",
+   "t": "¿Cómo votarán los latinoamericanos en España? | Elecciones 29N",
+   "u": "https://eltableropol.es/como-votaran-los-latinoamericanos-en-espana-elecciones-29n/",
+   "c": "es"
+  },
+  {
+   "s": "iga",
+   "d": "2026-11-06",
+   "t": "A volta que ninguén anticipara – 2ª volta nas eleccións presidenciais do Brasil",
+   "u": "https://www.igadi.gal/analise/a-volta-que-ninguen-anticipara-2a-volta-nas-eleccions-presidenciais-do-brasil/",
+   "c": "br"
+  },
+  {
+   "s": "iga",
+   "d": "2026-10-16",
+   "t": "Dous Brasís separados – 1ª volta das eleccións presidenciais do Brasil",
+   "u": "https://www.igadi.gal/analise/dous-brasis-separados-1a-volta-das-eleccions-presidenciais-do-brasil/",
+   "c": "br"
+  },
+  {
+   "s": "tab",
+   "d": "2026-10-11",
+   "t": "¿Por qué unas protestas salvan democracias y otras no?",
+   "u": "https://eltableropol.es/por-que-unas-protestas-salvan-democracias-y-otras-no/"
+  },
+  {
+   "s": "iga",
+   "d": "2026-10-01",
+   "t": "O acordo dos BRICS en Nova Deli: a arquitectura antes que a moeda",
+   "u": "https://www.igadi.gal/analise/o-acordo-dos-brics-en-nova-deli-a-arquitectura-antes-que-a-moeda/",
+   "c": "in"
+  },
+  {
+   "s": "iga",
+   "d": "2026-09-12",
+   "t": "Un tratado partido en dous: o acordo UE-Mercosur visto dende Galicia",
+   "u": "https://www.igadi.gal/analise/un-tratado-partido-en-dous-o-acordo-ue-mercosur-visto-dende-galicia/",
+   "c": "eu"
+  },
+  {
+   "s": "iga",
+   "d": "2026-08-04",
+   "t": "Un presidente con cinco escanos – 2ª volta nas eleccións presidenciais de Colombia",
+   "u": "https://www.igadi.gal/analise/un-presidente-con-cinco-escanos-2a-volta-nas-eleccions-presidenciais-de-colombia/",
+   "c": "co"
+  },
+  {
+   "s": "iga",
+   "d": "2026-07-02",
+   "t": "Medio país fronte a medio país – 2ª volta nas eleccións presidenciais do Perú",
+   "u": "https://www.igadi.gal/analise/medio-pais-fronte-a-medio-pais-2a-volta-nas-eleccions-presidenciais-do-peru/",
+   "c": "pe"
+  },
+  {
+   "s": "iga",
+   "d": "2026-06-09",
+   "t": "A batalla polo legado de Petro – 1ª volta das eleccións presidenciais de Colombia",
+   "u": "https://www.igadi.gal/analise/a-batalla-polo-legado-de-petro-1o-volta-das-eleccions-presidencias-de-colombia/",
+   "c": "co"
+  },
+  {
+   "s": "iga",
+   "d": "2026-04-17",
+   "t": "Tres candidatos e un país en suspenso – 1ª volta nas eleccións presidenciais do Perú",
+   "u": "https://www.igadi.gal/analise/tres-candidatos-e-un-pais-en-suspenso-1a-volta-nas-eleccions-presidenciais-do-peru/",
+   "c": "pe"
+  },
+  {
+   "s": "iga",
+   "d": "2026-04-01",
+   "t": "Béisbol e identidade. Venezuela máis aló da política",
+   "u": "https://www.igadi.gal/analise/beisbol-e-identidade-venezuela-mais-alo-da-politica/",
+   "c": "ve"
+  },
+  {
+   "s": "iga",
+   "d": "2026-02-20",
+   "t": "Costa Rica na encrucillada: o futuro do país tras as eleccións xerais de 2026",
+   "u": "https://www.igadi.gal/analise/costa-rica-na-encrucillada-o-futuro-do-pais-tras-as-eleccions-xerais-de-2026/",
+   "c": "cr"
+  },
+  {
+   "s": "iga",
+   "d": "2026-01-09",
+   "t": "Arxentina 2025: habitar a fenda",
+   "u": "https://www.igadi.gal/analise/arxentina-2025-habitar-a-fenda/",
+   "c": "ar"
+  },
+  {
+   "s": "iga",
+   "d": "2025-08-21",
+   "t": "De quen é Boca?: o club como espello das tensións da Arxentina",
+   "u": "https://www.igadi.gal/analise/de-quen-e-boca-o-club-como-espello-das-tensions-da-arxentina/",
+   "c": "ar"
+  },
+  {
+   "s": "iga",
+   "d": "2025-05-15",
+   "t": "(500) Days of Milei",
+   "u": "https://www.igadi.gal/analise/500-days-of-milei/",
+   "c": "ar"
+  },
+  {
+   "s": "fc",
+   "d": "2024-07-25",
+   "o": "Fundación Carolina · Blog Iberoamérica Global",
+   "t": "Democracia en América Latina: un viaje desde los ideales revolucionarios hasta los desafíos del siglo XXI",
+   "u": "https://www.fundacioncarolina.es/democracia-en-america-latina-un-viaje-desde-los-ideales-revolucionarios-hasta-los-desafios-del-siglo-xxi/"
+  }
+ ]
 }
