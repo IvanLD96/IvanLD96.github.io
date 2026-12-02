@@ -4,78 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iván López-Díaz</title>
+<meta name="description" content="Iván López-Díaz, investigador en ciencia política: comportamiento electoral y opinión pública en América Latina y Europa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE personal academic site, sober and confident
-   IDEA a parliament seat chart: the field he studies, every seat a vote
-   PICTURE a wide hemicycle of seats across the first band, filling in on load
-   COLOUR white ground, emerald field, pale pink support, black ink
-   TYPE Schibsted Grotesk 800 for display, Schibsted Grotesk for text
-   LAYOUT name across the top of the emerald band, hemicycle full width beneath; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--soft:light-dark(#4a4f4c,#a9bdb2);--em:#00a86b;--emd:light-dark(#007a4d,#3fd39a);--pk:light-dark(#ffd6e0,#4a2a33);--line:light-dark(#e3e6e4,#17352a);--card:light-dark(#f6f8f7,#0a2018)}
+/* VOICE personal academic site: warm, confident, unhurried
+   IDEA a parliament seat chart, with the portrait sitting where the speaker would be
+   PICTURE the photo in a circle at the centre of a hemicycle of seats, on a cobalt field
+   COLOUR cobalt #1f3fbf field, lilac #e9e6ff support, coral #ff6b4a accent, white ground; night #0b1033
+   TYPE DM Serif Display for the name and headings, Inter for text
+   LAYOUT name and intro across the top-left, portrait-hemicycle on the right; phone: name, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1033);--ink:light-dark(#11142b,#eef0ff);--soft:light-dark(#545873,#aab0d6);--co:#1f3fbf;--li:light-dark(#efedff,#161c4d);--card:light-dark(#ffffff,#10164a);--ac:#ff6b4a;--line:light-dark(#e3e4f0,#232a63);--lk:light-dark(#1f3fbf,#9fb0ff)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--emd)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
-nav b{font-weight:800;letter-spacing:-.02em}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--ink);text-decoration:none;font-weight:500}
-nav ul a:hover{color:var(--emd)}
-.hero{background:var(--em);color:#04140d;padding-bottom:0}
-.hero h1{font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.035em;margin:0;font-weight:800;text-wrap:balance}
-.hero .sub{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;margin-top:20px;align-items:end}
-.hero p{margin:0;font-size:clamp(17px,1.8vw,21px);line-height:1.45;max-width:38ch}
-.hero .meta{font-size:15px;line-height:1.5}
-.hero .meta div{border-top:1px solid #04140d40;padding:8px 0}
-.fig{position:relative;height:clamp(180px,26vw,330px);margin-top:28px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lk)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--co) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:12px max(5vw,16px)}
+nav b{font:400 21px/1 "DM Serif Display",Georgia,serif}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;opacity:.88}
+nav ul a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:5px}
+.hero{background:var(--co);color:#fff;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end}
+.hero .txt{padding-bottom:clamp(40px,6vw,88px)}
+.hero h1{font:400 clamp(48px,7vw,88px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
+.hero p{margin:0 0 26px;font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:36ch;color:#e4e8ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:500;padding:6px 12px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff33}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--ac);color:#1a0a05}
+.btn.g{border:1.5px solid #ffffffaa;color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.fig{position:relative;aspect-ratio:2/1.12;align-self:end;margin-top:12px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.seat{transform-box:fill-box;transform-origin:center;animation:pop .5s both}
+.ph{position:absolute;left:50%;bottom:0;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50% 50% 0 0;overflow:hidden;background:#ffffff22;border:6px solid var(--ac);border-bottom:0}
+.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.ph span{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(28px,5vw,56px) "DM Serif Display",serif;color:#fff}
+.seat{transform-box:fill-box;transform-origin:center;animation:pop .6s both}
 @keyframes pop{from{opacity:0;transform:scale(.2)}}
-@media(prefers-reduced-motion:reduce){.seat{animation:none}}
-h2{font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;font-weight:800;text-wrap:balance}
-h3{font-size:19px;line-height:1.3;margin:0 0 6px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
-.lead{font-size:18px;max-width:62ch;margin:0 0 14px}
-.lines{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.lines li{padding:14px 0;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.seat{animation:none}html{scroll-behavior:auto}}
+h2{font:400 clamp(34px,4.2vw,50px)/1.08 "DM Serif Display",Georgia,serif;margin:0 0 22px;text-wrap:balance}
+h3{font-size:18px;line-height:1.35;margin:0 0 4px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.lead{font-size:18px;max-width:60ch;margin:0 0 14px}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lines li{padding:18px 20px;border-radius:14px;background:var(--li);border-left:5px solid var(--co)}
+.lines li:first-child{border-left-color:var(--ac)}
 .lines span{color:var(--soft);font-size:15px;display:block}
-.pink{background:var(--pk)}
+.tint{background:var(--li)}
 .pubs{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.pubs li{background:var(--bg);padding:18px 20px;border-radius:6px}
-.pubs .y{font-weight:800;color:var(--emd);margin-right:8px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--bg);margin-left:6px;vertical-align:2px}
-.chk{color:#c2185b;font-weight:700;font-size:14px;white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.filters button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.feed{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink);margin-left:6px}
-.feed li{position:relative;padding:0 0 26px 26px}
-.feed li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
+.pubs li{background:var(--card);padding:20px 22px;border-radius:14px;box-shadow:0 1px 0 var(--line)}
+.pubs .y{display:inline-block;font-weight:700;color:#fff;background:var(--co);border-radius:6px;padding:1px 8px;margin-right:10px;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.filters button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.feed{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.feed li{position:relative;padding:20px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.feed .top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .feed time{font-size:14px;color:var(--soft);white-space:nowrap}
-.src{font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--c);color:#fff;margin-left:8px}
-.feed h3 a{color:var(--ink);text-decoration-color:var(--c);text-underline-offset:3px}
-.feed p{margin:4px 0 0;color:var(--soft);font-size:15px;max-width:60ch}
+.src{font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--c);color:#fff}
+.feed h3 a{color:var(--ink);text-decoration:none}
+.feed h3 a:hover{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:3px}
+.feed p{margin:0;color:var(--soft);font-size:15px}
 .feed .tw{color:var(--ink);font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
-.xcard{border:1.5px dashed var(--soft);border-radius:6px;padding:16px 18px;background:var(--card)}
-.xcard h3{font-size:17px}
+.xcard{border-style:dashed!important}
 .empty{color:var(--soft)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;list-style:none;padding:0;margin:0}
-.links a{display:block;padding:16px 18px;border:1.5px solid var(--ink);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:700;min-height:44px}
-.links a:hover{background:var(--em);color:#04140d;border-color:var(--em)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.links a{display:block;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;min-height:44px}
+.links a:hover{border-color:var(--co);box-shadow:0 0 0 2px var(--co)}
 .links small{display:block;font-weight:400;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
-.links a:hover small{color:#04140d}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-.note{font-size:14px;color:var(--soft);margin-top:18px}
-@media(max-width:760px){.two,.hero .sub{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav ul{gap:2px 14px;font-size:15px}}
+footer{background:var(--co);color:#dfe4ff;font-size:14px}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+@media(max-width:820px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:8px}.fig{max-width:560px;width:100%;justify-self:center}}
+@media(max-width:600px){nav ul{gap:2px 14px}nav ul a{font-size:14px}}
 </style>
 </head>
 <body>
@@ -83,16 +91,16 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 <ul><li><a href="#investigacion">Investigación</a></li><li><a href="#publicaciones">Publicaciones</a></li><li><a href="#divulgacion">Divulgación</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav>
 
 <header class="band hero" id="inicio"><div class="wrap">
+<div class="txt">
 <h1>Iván López-Díaz</h1>
-<div class="sub">
 <p>Investigo cómo votan los latinoamericanos y por qué: comportamiento electoral, confianza institucional y apoyo a la democracia, con datos de encuesta comparados.</p>
-<div class="meta">
-<div>Doctorando en la Universidad Autónoma de Madrid</div>
-<div>Estancia en la Universidad Jagellónica, Cracovia</div>
-<div>Analista en IGADI y El Tablero</div>
+<ul class="chips"><li>Doctorando · Universidad Autónoma de Madrid</li><li>Analista en IGADI y El Tablero</li><li>América Latina y Europa</li></ul>
+<div class="cta"><a class="btn p" href="#divulgacion">Leer mis análisis</a><a class="btn g" href="#contacto">Contacto</a></div>
 </div>
+<div class="fig">
+<svg id="hemi" aria-hidden="true"></svg>
+<div class="ph"><span aria-hidden="true">IL</span><img src="foto.jpg" alt="Retrato de Iván López-Díaz" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://avatars.githubusercontent.com/IvanLD96?s=600'}else{this.remove()}"></div>
 </div>
-<div class="fig" aria-hidden="true"><svg id="hemi"></svg></div>
 </div></header>
 
 <section class="band" id="investigacion"><div class="wrap two">
@@ -109,7 +117,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 </ul>
 </div></section>
 
-<section class="band pink" id="publicaciones"><div class="wrap">
+<section class="band tint" id="publicaciones"><div class="wrap">
 <h2>Publicaciones</h2>
 <ul class="pubs">
 <li><span class="y">2025</span>Mila-Maldonado, J. A., López-Díaz, I., Mila-Maldonado, A. y López-López, P. C. «Satisfacción con la democracia y el rol del voto joven en Argentina y Brasil». En <i>Política, comunicación y derechos en la era digital</i> (vol. 1, pp. 325-346). Tirant lo Blanch.</li>
@@ -130,7 +138,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 <p class="note" id="upd">Se actualiza automáticamente cada día.</p>
 </div></section>
 
-<section class="band pink" id="contacto"><div class="wrap">
+<section class="band tint" id="contacto"><div class="wrap">
 <h2>Contacto y perfiles</h2>
 <ul class="links">
 <li><a href="https://x.com/Ivan_LopezDiaz">X<small>@Ivan_LopezDiaz</small></a></li>
@@ -143,13 +151,13 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 </ul>
 </div></section>
 
-<footer class="band"><div class="wrap">© 2026 Iván López-Díaz · Cracovia</div></footer>
+<footer class="band"><div class="wrap">© 2026 Iván López-Díaz</div></footer>
 
 <script>
 {
-const C={tab:"#00a86b",iga:"#1f5fbf",x:"#0b0b0b"};
+const C={tab:"#0f9d6b",iga:"#1f3fbf",x:"#11142b"};
 const N={tab:"El Tablero",iga:"IGADI",x:"X"};
-// Copia de seguridad: se usa solo si data/feed.json no carga (por ejemplo, al abrir el archivo en local)
+// Copia de seguridad: se usa solo si data/feed.json no carga
 let items=[
 {s:"tab",d:"2026-11-22",t:"¿Qué provincias decidirán la mayoría? | Elecciones 29N",u:"https://eltableropol.es/que-provincias-decidiran-la-mayoria-elecciones-29n/"},
 {s:"iga",d:"2026-11-19",t:"Un consenso con notas ao pé: XXX Cumio Iberoamericano de Madrid",u:"https://www.igadi.gal/analise/un-consenso-con-notas-ao-pe-xxx-cumio-iberoamericano-de-madrid/",p:"Análise en galego"},
@@ -160,16 +168,17 @@ let items=[
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
 const feed=document.getElementById("feed");
-const xcard=`<li style="--c:${C.x}"><div class="xcard"><h3>Posts de @Ivan_LopezDiaz</h3>Los últimos posts se cargarán aquí en la próxima actualización diaria. Mientras, puedes leerlos en <a href="https://x.com/Ivan_LopezDiaz">x.com/Ivan_LopezDiaz</a>.</div></li>`;
+const top=i=>`<div class="top"><time datetime="${esc(i.d)}">${esc(fmt(i.d))}</time><span class="src">${esc(N[i.s]||i.s)}</span></div>`;
+const xcard=`<li class="xcard" style="--c:${C.x}"><div class="top"><span class="src">X</span></div><h3>Posts de @Ivan_LopezDiaz</h3><p>Los últimos posts aparecerán aquí. Mientras, puedes leerlos en <a href="https://x.com/Ivan_LopezDiaz">x.com/Ivan_LopezDiaz</a>.</p></li>`;
 const row=i=>i.s==="x"
-?`<li style="--c:${C.x}"><time datetime="${esc(i.d)}">${esc(fmt(i.d))}</time><span class="src">X</span><p class="tw">${esc(i.t)}</p><p><a href="${esc(i.u)}">Ver en X</a></p></li>`
-:`<li style="--c:${C[i.s]||"#888"}"><time datetime="${esc(i.d)}">${esc(fmt(i.d))}</time><span class="src">${esc(N[i.s]||i.s)}</span><h3><a href="${esc(i.u)}">${esc(i.t)}</a></h3>${i.p?`<p>${esc(i.p)}</p>`:""}</li>`;
+?`<li style="--c:${C.x}">${top(i)}<p class="tw">${esc(i.t)}</p><p><a href="${esc(i.u)}">Ver en X</a></p></li>`
+:`<li style="--c:${C[i.s]||"#888"}">${top(i)}<h3><a href="${esc(i.u)}">${esc(i.t)}</a></h3>${i.p?`<p>${esc(i.p)}</p>`:""}</li>`;
 const render=f=>{
 const list=items.filter(i=>f==="all"||i.s===f).sort((a,b)=>b.d.localeCompare(a.d));
 const hasX=items.some(i=>i.s==="x");
 let h=(!hasX&&(f==="all"||f==="x"))?xcard:"";
 h+=list.map(row).join("");
-feed.innerHTML=h||`<li class="empty">Nada por aquí todavía.</li>`;
+feed.innerHTML=h||`<li class="empty" style="--c:var(--line)">Nada por aquí todavía.</li>`;
 };
 let cur="all";
 try{cur=localStorage.getItem("ild-f")||"all"}catch(e){}
@@ -179,22 +188,24 @@ btns.forEach(b=>b.addEventListener("click",()=>set(b.dataset.f)));
 set(cur);
 fetch("data/feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
 if(Array.isArray(j.items)&&j.items.length){items=j.items;render(cur);}
-if(j.updated){const u=document.getElementById("upd");u.textContent="Actualizado el "+fmt(String(j.updated).slice(0,10))+".";}
+if(j.updated){document.getElementById("upd").textContent="Actualizado el "+fmt(String(j.updated).slice(0,10))+".";}
 }).catch(()=>{});
 
 const s=document.getElementById("hemi");
 const draw=()=>{
 const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-const cx=W/2,cy=H,R=Math.min(W/2-8,H-8),rows=W<520?6:9,r0=R*0.34;
-const pal=["#04140d","#ffd6e0","#ffffff","#007a4d"];
+const cx=W/2,cy=H,R=Math.min(W/2-6,H-6),inner=W*0.23+14,rows=W<420?5:7;
+const pal=["#ffffff","#ff6b4a","#b9c4ff","#ffffff"];
 let out="",k=0;
 for(let i=0;i<rows;i++){
-const rad=r0+(R-r0)*(i+.5)/rows,n=Math.round(Math.PI*rad/((R-r0)/rows*1.05));
-const sz=(R-r0)/rows*0.36;
+const rad=inner+(R-inner)*(i+.5)/rows,step=(R-inner)/rows;
+const n=Math.max(6,Math.round(Math.PI*rad/(step*1.1)));
+const sz=step*0.34;
 for(let j=0;j<n;j++){
 const a=Math.PI-(Math.PI*(j+.5)/n),x=cx+rad*Math.cos(a),y=cy-rad*Math.sin(a);
-const g=Math.floor((Math.PI-a)/Math.PI*4.0001);
-out+=`<circle class="seat" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sz.toFixed(1)}" fill="${pal[Math.min(g,3)]}" style="animation-delay:${(k++*4)%900}ms"/>`;
+const g=Math.min(3,Math.floor((Math.PI-a)/Math.PI*4));
+const op=g===3?0.35:g===0?0.9:1;
+out+=`<circle class="seat" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sz.toFixed(1)}" fill="${pal[g]}" fill-opacity="${op}" style="animation-delay:${(k++*5)%1000}ms"/>`;
 }}
 s.innerHTML=out;
 };
