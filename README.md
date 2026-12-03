@@ -13,14 +13,17 @@ Web estática alojada gratis en GitHub Pages. Cada día, un proceso automático 
 | `index.html` | La web en español (ivanlopezdiaz.com). |
 | `en/index.html` | La web en inglés (ivanlopezdiaz.com/en/). Solo tiene los textos fijos en inglés. |
 | `assets/site.css` | Diseño común de las dos páginas. |
-| `assets/site.js` | Lógica común: pinta las listas, el selector ES / EN y las estadísticas. |
+| `assets/site.js` | Lógica común: pinta las listas, el selector ES / EN y los eventos de Umami (clics y secciones leídas). |
+| `assets/fonts/` | Tipografía Schibsted Grotesk (800) alojada en la propia web, con su licencia OFL. |
+| `scripts/prerender.js` | Escribe las listas dentro de `index.html` y `en/index.html` (entre `<!--pre-->` y `<!--/pre-->`) para que Google y las vistas previas las vean sin JavaScript. Lo ejecuta el proceso diario; no hay que tocar esas zonas a mano. |
+| `robots.txt`, `sitemap.xml` | Indicaciones para buscadores. |
 | `data/listas.js` | Academia, Congresos y En medios. Cada entrada se escribe una sola vez y sale en las dos páginas. |
 | `data/feed.json` | Cronología generada por el script. No hace falta tocarlo. |
 | `cv/` | CV en español (`CV - Iván López Díaz (ES).pdf`) y en inglés (`CV - Iván López Díaz (EN).pdf`). |
 | `data/manual.json` | Entradas añadidas a mano (las de IGADI, por ejemplo). |
 | `data/config.json` | Fuentes que lee el script cada día. |
 | `scripts/update_feed.py` | Script de actualización. Usa solo Python estándar. |
-| `.github/workflows/actualizar-feed.yml` | Ejecuta el script cada día a las 06:17 (hora de Madrid en invierno). |
+| `.github/workflows/actualizar-feed.yml` | Ejecuta el script cada día a las 06:17 (hora de Madrid en invierno) y reescribe las listas del HTML. También se lanza solo, sin descargar nada, cuando cambian `data/listas.js` o `assets/site.js`. |
 
 ## Paso 1. Publicar la web (gratis)
 
@@ -84,3 +87,8 @@ Ejemplo de congreso:
 Las piezas de El Tablero salen marcadas como español y las de IGADI como gallego sin hacer nada.
 
 La publicación de ICOMTA (en prensa) sigue fuera hasta confirmar autores, revista y DOI: añádela en `data/listas.js` cuando la tengas.
+
+## Estadísticas
+
+- **Umami** (cloud.umami.is): visitas y eventos. Clics: `descarga-cv`, `correo`, `cambio-idioma`, `enlace-<dominio>`, `año-<sección>-<año>`, `ver-mas-<sección>`. Lectura: `lee-<sección>` cuando una sección pasa 10 segundos en el centro de la pantalla. Todos llevan el dato `idioma` (`es` o `en`).
+- **Cloudflare Web Analytics**: visitas y velocidad de carga (Web Vitals).
