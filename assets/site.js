@@ -114,5 +114,24 @@ document.addEventListener("click",e=>{
     const s2=el.closest("section[id],div.block[id]");path="ver-mas-"+(s2?s2.id:"");
   }
   if(path&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:PRE+path,title:ttl,event:true});
+  // Umami: el mismo evento, con el idioma de la página aparte
+  if(path&&window.umami&&window.umami.track)window.umami.track(path.slice(0,50),{idioma:EN?"en":"es",texto:ttl});
 },true);
+
+// Umami: secciones leídas. Cuenta «lee-<sección>» cuando una sección ocupa el centro de la pantalla
+// durante 10 segundos seguidos (una vez por visita). En inglés usa los mismos nombres que en español.
+const SEC={top:"inicio",latest:"ultimo",publications:"academia",conferences:"congresos",analysis:"divulgacion",media:"medios",contact:"contacto"};
+if("IntersectionObserver" in window){
+  const tm={};
+  const io=new IntersectionObserver(es=>es.forEach(x=>{
+    const el=x.target,id=SEC[el.id]||el.id;
+    if(x.isIntersecting){
+      if(!tm[id])tm[id]=setTimeout(()=>{
+        io.unobserve(el);
+        if(window.umami&&window.umami.track)window.umami.track("lee-"+id,{idioma:EN?"en":"es"});
+      },10000);
+    }else{clearTimeout(tm[id]);tm[id]=null;}
+  }),{rootMargin:"-40% 0px -40% 0px"});
+  document.querySelectorAll("header[id],div.block[id],section[id]").forEach(s=>io.observe(s));
+}
 }
