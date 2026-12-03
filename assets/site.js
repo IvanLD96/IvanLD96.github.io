@@ -95,9 +95,11 @@ document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
   });
 });
 
-// Estadísticas (GoatCounter): cuenta como «eventos» las descargas del CV, los clics en enlaces y los botones de año.
-// En la página inglesa los eventos llevan delante «en/».
-const PRE=EN?"en/":"";
+// Nombres de sección comunes a las dos páginas (la inglesa usa ids en inglés)
+const SEC={top:"inicio",latest:"ultimo",publications:"academia",conferences:"congresos",analysis:"divulgacion",media:"medios",contact:"contacto"};
+
+// Estadísticas (Umami): cuenta como «eventos» las descargas del CV, los clics en el correo y en los enlaces,
+// el cambio de idioma, los botones de año y «Ver más». El idioma de la página va como dato aparte.
 document.addEventListener("click",e=>{
   const el=e.target.closest("a,button,summary");if(!el)return;
   let path=null,ttl=(el.textContent||el.title||"").trim().slice(0,120);
@@ -109,18 +111,15 @@ document.addEventListener("click",e=>{
     else if(/^https?:/i.test(h)&&el.hostname!==location.hostname)path="enlace-"+el.hostname.replace(/^www\./,"");
     if(!ttl)ttl=el.title||h;
   }else if(el.dataset&&el.dataset.y){
-    const c=el.closest("section[id]");path="año-"+(c?c.id:"")+"-"+el.dataset.y;
+    const c=el.closest("section[id]");path="año-"+(c?(SEC[c.id]||c.id):"")+"-"+el.dataset.y;
   }else if(el.tagName==="SUMMARY"){
-    const s2=el.closest("section[id],div.block[id]");path="ver-mas-"+(s2?s2.id:"");
+    const s2=el.closest("section[id],div.block[id]");path="ver-mas-"+(s2?(SEC[s2.id]||s2.id):"");
   }
-  if(path&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:PRE+path,title:ttl,event:true});
-  // Umami: el mismo evento, con el idioma de la página aparte
   if(path&&window.umami&&window.umami.track)window.umami.track(path.slice(0,50),{idioma:EN?"en":"es",texto:ttl});
 },true);
 
 // Umami: secciones leídas. Cuenta «lee-<sección>» cuando una sección ocupa el centro de la pantalla
 // durante 10 segundos seguidos (una vez por visita). En inglés usa los mismos nombres que en español.
-const SEC={top:"inicio",latest:"ultimo",publications:"academia",conferences:"congresos",analysis:"divulgacion",media:"medios",contact:"contacto"};
 if("IntersectionObserver" in window){
   const tm={};
   const io=new IntersectionObserver(es=>es.forEach(x=>{
