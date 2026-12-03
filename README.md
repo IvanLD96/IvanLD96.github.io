@@ -10,8 +10,13 @@ Web estática alojada gratis en GitHub Pages. Cada día, un proceso automático 
 
 | Archivo | Para qué sirve |
 |---|---|
-| `index.html` | La web. Lee la cronología de `data/feed.json`. |
+| `index.html` | La web en español (ivanlopezdiaz.com). |
+| `en/index.html` | La web en inglés (ivanlopezdiaz.com/en/). Solo tiene los textos fijos en inglés. |
+| `assets/site.css` | Diseño común de las dos páginas. |
+| `assets/site.js` | Lógica común: pinta las listas, el selector ES / EN y las estadísticas. |
+| `data/listas.js` | Academia, Congresos y En medios. Cada entrada se escribe una sola vez y sale en las dos páginas. |
 | `data/feed.json` | Cronología generada por el script. No hace falta tocarlo. |
+| `cv/` | CV en español (`CV - Iván López Díaz (ES).pdf`) y en inglés (`CV - Iván López Díaz (EN).pdf`). |
 | `data/manual.json` | Entradas añadidas a mano (las de IGADI, por ejemplo). |
 | `data/config.json` | Fuentes que lee el script cada día. |
 | `scripts/update_feed.py` | Script de actualización. Usa solo Python estándar. |
@@ -63,4 +68,19 @@ Los valores de `s` son `iga` (IGADI), `tab` (El Tablero) o `x`. La fecha va en f
 
 ## Editar textos y publicaciones
 
-Las secciones de presentación, investigación, publicaciones y contacto están escritas directamente en `index.html`. Las publicaciones de la RECP (2026) y la de ICOMTA (en prensa) se han quitado hasta confirmar autores, revista y DOI: añádelas en la lista de publicaciones cuando las tengas.
+La web tiene dos páginas: `index.html` (español) y `en/index.html` (inglés). Los textos fijos (presentación, «Quién soy», intereses, contacto) están en cada una, así que **un cambio en esos textos hay que hacerlo en las dos**.
+
+Las listas de **Academia, Congresos y En medios** están en `data/listas.js` y salen en las dos páginas. Para añadir una entrada, copia una línea parecida y cambia los datos. Para la versión inglesa:
+
+- Cualquier campo puede llevar su traducción con `_en` al final: `t_en` (título), `p_en` (detalle), `o_en` (medio). Si no la pones, la página inglesa muestra el texto en español.
+- `l` indica el idioma original de la pieza (`es`, `gl`, `pt`). En inglés aparece «(in Spanish)», «(in Galician)», etc. junto al título.
+
+Ejemplo de congreso:
+
+```js
+{c:"es",d:"2027-07-01",t:"XIX Congreso de la AECPA",t_en:"XIX AECPA Congress",p:"Universidad de X · 1-3 de julio",p_en:"Universidad de X · 1-3 July"},
+```
+
+Las piezas de El Tablero salen marcadas como español y las de IGADI como gallego sin hacer nada.
+
+La publicación de ICOMTA (en prensa) sigue fuera hasta confirmar autores, revista y DOI: añádela en `data/listas.js` cuando la tengas.

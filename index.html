@@ -5,116 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iván López-Díaz</title>
 <meta name="description" content="Iván López-Díaz, investigador en ciencia política: comportamiento electoral y opinión pública en América Latina y Europa.">
+<link rel="canonical" href="https://ivanlopezdiaz.com/">
+<link rel="alternate" hreflang="es" href="https://ivanlopezdiaz.com/">
+<link rel="alternate" hreflang="en" href="https://ivanlopezdiaz.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://ivanlopezdiaz.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE personal academic site: plain, specific, no decoration
-   IDEA a book jacket: portrait and name on a solid cover, contents inside
-   PICTURE the portrait itself, square-cornered, left of the name
-   COLOUR white cover and pages, near-black ink, one red accent for links
-   TYPE Schibsted Grotesk 800 for name and headings, Trebuchet MS for text (as in his email)
-   LAYOUT cover: photo left, name on one line + roles + intro, text links row below; then latest | about; then academia, congresses, outreach, media */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1a1a1a,#f1f1f1);--soft:light-dark(#62656b,#a9acb2);--tint:light-dark(#f5f5f3,#1b1b1b);--cv:var(--bg);--cvink:var(--ink);--acc:light-dark(#b3261e,#ff8a80);--link:light-dark(#b3261e,#ff8a80);--rule:light-dark(#e5e5e5,#2a2a2a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Trebuchet MS","Lucida Grande","Lucida Sans Unicode",Tahoma,sans-serif;overflow-x:clip}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.d{font-family:"Schibsted Grotesk","Trebuchet MS",sans-serif;font-weight:800;letter-spacing:-.03em}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-nav{position:sticky;top:0;z-index:5;background:var(--cv);color:var(--cvink)}
-nav{border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:12px}
-nav b{font-size:18px}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--cvink);text-decoration:none;font-size:15px}
-nav ul a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
-.cover{background:var(--cv);color:var(--cvink);padding-block:clamp(28px,4vw,56px)}
-.cover .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(28px,4vw,64px);align-items:center}
-.photo{margin:0}
-.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-h1{font-size:clamp(30px,5.2vw,74px);line-height:1;margin:0 0 24px;white-space:nowrap;color:var(--cvink)}
-.roles{list-style:none;margin:0 0 24px;padding:0}
-.roles li{font-size:clamp(17px,1.7vw,21px);line-height:1.4;margin-bottom:6px}
-.roles li:first-child{color:var(--acc)}
-.intro{font-size:clamp(16px,1.4vw,18px);line-height:1.55;margin:0 0 26px;max-width:34em;opacity:.9}
-.social{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.social a{display:grid;place-items:center;width:44px;height:44px;background:var(--ink);color:var(--bg)}
-.social a:hover{background:var(--acc);color:#fff}
-.social svg{width:24px;height:24px;display:block}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.block{padding-block:clamp(44px,6vw,80px)}
-.block.tint{background:var(--tint)}
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,5vw,80px)}
-h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:0 0 24px}
-h3{font-size:24px;line-height:1.15;margin:30px 0 14px}
-.idx{list-style:none;margin:0;padding:0;display:grid;gap:24px}
-.idx li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:2px 20px}
-.idx time{font-size:19px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.3}
-.idx a,.idx b{color:var(--ink);text-decoration:none;font-weight:700;line-height:1.35}
-.idx a:hover{color:var(--link);text-decoration:underline}
-.idx small{display:block;color:var(--soft);font-size:14px;font-weight:400;margin-top:2px}
-.idx .tw{font-weight:400;white-space:pre-line;overflow-wrap:anywhere}
-.src{display:block;font-size:17px;font-weight:700;color:var(--link);margin-bottom:3px;line-height:1.3}
-.yr{font-family:"Schibsted Grotesk","Trebuchet MS",sans-serif;font-weight:800;font-size:28px;letter-spacing:-.02em;margin:34px 0 14px;color:var(--ink)}
-.yr:first-child{margin-top:0}
-.idx.nod li{grid-template-columns:minmax(0,1fr)}
-.years{margin-top:-6px}
-.years button{font-size:19px}
-#conf .idx li{grid-template-columns:minmax(0,1fr)}
-details.more{margin-top:26px}
-details.more>summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;display:inline-flex;align-items:center;list-style:none}
-details.more>summary::-webkit-details-marker{display:none}
-details.more>summary::after{content:" +";white-space:pre}
-details.more[open]>summary::after{content:" −"}
-details.more[open]>summary{display:none}
-.pend{color:#b0270f;font-weight:700;font-size:13px}
-.more{display:inline-block;margin-top:22px;font-weight:700}
-.about p{margin:0 0 14px}
-.about ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.about li b{display:block;line-height:1.35}
-.about li span{color:var(--soft);font-size:15px}
-.sub{color:var(--soft);margin:-10px 0 28px;max-width:44em}
-.filters{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 28px}
-.filters button{font:inherit;font-size:16px;font-weight:400;min-height:44px;padding:0;border:0;background:none;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
-.filters button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--link)}
-.flag{display:inline-block;width:1.5em;height:1em;vertical-align:-2px;margin-right:8px;box-shadow:0 0 0 1px #0002}
-.src .flag{width:1.35em;height:.9em;margin:0 0 0 6px;vertical-align:-1px}
-.note{font-size:14px;color:var(--soft);margin-top:26px}
-.contact{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px}
-.contact .mail{grid-column:1/-1;text-align:center;margin-top:14px}
-.contact .mail a{font-size:clamp(16px,2vw,24px);white-space:nowrap;overflow-wrap:normal}
-.contact .cv{grid-column:1/-1;text-align:center}
-.cvbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg)!important;text-decoration:none;font-weight:700}
-.cvbtn:hover{background:var(--acc)}
-@media(max-width:760px){.contact .cv{grid-column:1;order:-1}.contact{grid-template-columns:minmax(0,1fr)}.contact .mail{grid-column:1;text-align:left;margin-top:0;order:-1}}
-.contact span{display:block;font-size:14px;color:var(--soft)}
-.contact a{font-weight:700;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px;padding-block:28px}
-footer a{color:var(--soft)}
-@media(max-width:860px){.cover .grid,.two{grid-template-columns:minmax(0,1fr)}.photo{max-width:360px}}
-@media(max-width:600px){nav ul{gap:2px 14px}.idx li{grid-template-columns:minmax(0,1fr);gap:2px}}
-
-@media(max-width:860px){.photo{max-width:150px}.cover .grid{gap:20px}}
-@media(max-width:600px){nav .wrap{flex-direction:column;align-items:center;gap:6px}nav ul{justify-content:center;gap:6px 18px}nav ul a{display:inline-block;padding:4px 2px}.social{gap:8px}.social a{width:40px;height:40px}.social svg{width:22px;height:22px}}
-section[id],header[id]{scroll-margin-top:var(--navh,64px)}
-
-@media(max-width:760px){.contact .cv{order:99;margin-top:8px;text-align:center}}
-@media(max-width:860px){.cover .photo{margin-inline:auto}.cover h1{text-align:center}}
-
-@media(max-width:600px){.idx:not(.nod) li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline}.idx:not(.nod) li>div{display:contents}.idx:not(.nod) li>div>*:not(.src){grid-column:1/-1}.idx:not(.nod) li>time{grid-column:1}}
-@media(min-width:601px){#acad .idx li,#feed .idx li{grid-template-columns:6.5em minmax(0,1fr)}}
-nav a.home{color:inherit;text-decoration:none}
-.social .cut{fill:var(--ink)}.social a:hover .cut{fill:var(--acc)}.social a img{width:26px;height:26px;display:block}
-.just{text-align:justify}@media(max-width:600px){.just{hyphens:auto;-webkit-hyphens:auto}}
-.roles li+li::before{content:"\2022";font-size:1.5em;line-height:0;vertical-align:-.12em;margin-right:.35em}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <nav aria-label="Principal"><div class="wrap"><a class="home" href="#inicio" aria-label="Ir a la portada"><b class="d">Iván López-Díaz</b></a>
-<ul><li><a href="#ultimo">Lo último</a></li><li><a href="#academia">Academia</a></li><li><a href="#congresos">Congresos</a></li><li><a href="#divulgacion">Divulgación</a></li><li><a href="#medios">En medios</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav>
+<ul><li><a href="#ultimo">Lo último</a></li><li><a href="#academia">Academia</a></li><li><a href="#congresos">Congresos</a></li><li><a href="#divulgacion">Divulgación</a></li><li><a href="#medios">En medios</a></li><li><a href="#contacto">Contacto</a></li></ul>
+<div class="lang" role="group" aria-label="Idioma"><span aria-current="true">ES</span><a class="switch" href="en/" hreflang="en" lang="en" title="English version">EN</a></div></div></nav>
 
 <header class="cover" id="inicio"><div class="wrap">
 <div class="grid">
@@ -143,7 +45,7 @@ nav a.home{color:inherit;text-decoration:none}
 <div class="block" id="ultimo"><div class="wrap two">
 <div>
 <h2 class="d">Lo último:</h2>
-<ul class="idx" id="latest"></ul>
+<ul class="idx" id="list-latest"></ul>
 </div>
 <div class="about">
 <h2 class="d">Quién soy:</h2>
@@ -163,25 +65,25 @@ nav a.home{color:inherit;text-decoration:none}
 
 <section class="block tint" id="academia"><div class="wrap">
 <h2 class="d">Academia:</h2>
-<div id="acad"></div>
+<div id="list-acad"></div>
 <p class="note">Artículos y capítulos recogidos en mi perfil de <a href="https://scholar.google.com/citations?user=rJq8xccAAAAJ">Google Scholar</a>.</p>
 </div></section>
 
 <section class="block" id="congresos"><div class="wrap">
 <h2 class="d">Congresos:</h2>
-<div id="conf"></div>
+<div id="list-conf"></div>
 </div></section>
 
 <section class="block tint" id="divulgacion"><div class="wrap">
 <h2 class="d">Divulgación:</h2>
 <p class="sub">Análisis publicados en El Tablero Político, el IGADI y otros medios.</p>
 
-<div id="feed"></div>
+<div id="list-feed"></div>
 </div></section>
 
 <section class="block" id="medios"><div class="wrap">
 <h2 class="d">En medios:</h2>
-<div id="media"></div>
+<div id="list-media"></div>
 <p class="note">Para entrevistas: <a href="mailto:investigador.ivanlopezdiaz@gmail.com">investigador.ivanlopezdiaz@gmail.com</a></p>
 </div></section>
 
@@ -195,138 +97,15 @@ nav a.home{color:inherit;text-decoration:none}
 <li><span>ResearchGate</span><a href="https://www.researchgate.net/profile/Ivan-Lopez-Diaz">Ivan-Lopez-Diaz</a></li>
 <li><span>Academia.edu</span><a href="https://uam.academia.edu/Iv%C3%A1nL%C3%B3pezD%C3%ADaz">uam.academia.edu</a></li>
 <li class="mail"><span>Correo</span><a href="mailto:investigador.ivanlopezdiaz@gmail.com">investigador.ivanlopezdiaz@gmail.com</a></li>
-<li class="cv"><a class="cvbtn" href="cv/Ivan-Lopez-Diaz-CV.pdf" download>Descargar mi CV (PDF)</a></li>
+<li class="cv"><a class="cvbtn" href="cv/CV%20-%20Iv%C3%A1n%20L%C3%B3pez%20D%C3%ADaz%20(ES).pdf" download="CV - Iván López Díaz (ES).pdf">Descargar mi CV (PDF)</a></li>
 </ul>
 </div></section>
 
 <footer><div class="wrap">© 2026 Iván López-Díaz · <a href="mailto:investigador.ivanlopezdiaz@gmail.com">investigador.ivanlopezdiaz@gmail.com</a></div></footer>
 
-<script>
-{
-const N={tab:"El Tablero Político",iga:"IGADI",x:"X",fc:"Fundación Carolina",med:"En medios",aca:"Academia"};
-// Divulgación. Copia de seguridad: se usa solo si data/feed.json no carga
-let items=[{"s": "tab", "d": "2026-11-22", "t": "¿Qué provincias decidirán la mayoría? | Elecciones 29N", "u": "https://eltableropol.es/que-provincias-decidiran-la-mayoria-elecciones-29n/", "c": "es"}, {"s": "iga", "d": "2026-11-19", "t": "Un consenso con notas ao pé – XXX Cumio Iberoamericano de Madrid", "u": "https://www.igadi.gal/analise/un-consenso-con-notas-ao-pe-xxx-cumio-iberoamericano-de-madrid/", "c": "es"}, {"s": "tab", "d": "2026-11-09", "t": "¿Cómo votarán los latinoamericanos en España? | Elecciones 29N", "u": "https://eltableropol.es/como-votaran-los-latinoamericanos-en-espana-elecciones-29n/", "c": "es"}, {"s": "iga", "d": "2026-11-06", "t": "A volta que ninguén anticipara – 2ª volta nas eleccións presidenciais do Brasil", "u": "https://www.igadi.gal/analise/a-volta-que-ninguen-anticipara-2a-volta-nas-eleccions-presidenciais-do-brasil/", "c": "br"}, {"s": "iga", "d": "2026-10-16", "t": "Dous Brasís separados – 1ª volta das eleccións presidenciais do Brasil", "u": "https://www.igadi.gal/analise/dous-brasis-separados-1a-volta-das-eleccions-presidenciais-do-brasil/", "c": "br"}, {"s": "tab", "d": "2026-10-11", "t": "¿Por qué unas protestas salvan democracias y otras no?", "u": "https://eltableropol.es/por-que-unas-protestas-salvan-democracias-y-otras-no/"}, {"s": "iga", "d": "2026-10-01", "t": "O acordo dos BRICS en Nova Deli: a arquitectura antes que a moeda", "u": "https://www.igadi.gal/analise/o-acordo-dos-brics-en-nova-deli-a-arquitectura-antes-que-a-moeda/", "c": "in"}, {"s": "iga", "d": "2026-09-12", "t": "Un tratado partido en dous: o acordo UE-Mercosur visto dende Galicia", "u": "https://www.igadi.gal/analise/un-tratado-partido-en-dous-o-acordo-ue-mercosur-visto-dende-galicia/", "c": "eu"}, {"s": "iga", "d": "2026-08-04", "t": "Un presidente con cinco escanos – 2ª volta nas eleccións presidenciais de Colombia", "u": "https://www.igadi.gal/analise/un-presidente-con-cinco-escanos-2a-volta-nas-eleccions-presidenciais-de-colombia/", "c": "co"}, {"s": "iga", "d": "2026-07-02", "t": "Medio país fronte a medio país – 2ª volta nas eleccións presidenciais do Perú", "u": "https://www.igadi.gal/analise/medio-pais-fronte-a-medio-pais-2a-volta-nas-eleccions-presidenciais-do-peru/", "c": "pe"}, {"s": "iga", "d": "2026-06-09", "t": "A batalla polo legado de Petro – 1ª volta das eleccións presidenciais de Colombia", "u": "https://www.igadi.gal/analise/a-batalla-polo-legado-de-petro-1o-volta-das-eleccions-presidencias-de-colombia/", "c": "co"}, {"s": "iga", "d": "2026-04-17", "t": "Tres candidatos e un país en suspenso – 1ª volta nas eleccións presidenciais do Perú", "u": "https://www.igadi.gal/analise/tres-candidatos-e-un-pais-en-suspenso-1a-volta-nas-eleccions-presidenciais-do-peru/", "c": "pe"}, {"s": "iga", "d": "2026-04-01", "t": "Béisbol e identidade. Venezuela máis aló da política", "u": "https://www.igadi.gal/analise/beisbol-e-identidade-venezuela-mais-alo-da-politica/", "c": "ve"}, {"s": "iga", "d": "2026-02-20", "t": "Costa Rica na encrucillada: o futuro do país tras as eleccións xerais de 2026", "u": "https://www.igadi.gal/analise/costa-rica-na-encrucillada-o-futuro-do-pais-tras-as-eleccions-xerais-de-2026/", "c": "cr"}, {"s": "iga", "d": "2026-01-09", "t": "Arxentina 2025: habitar a fenda", "u": "https://www.igadi.gal/analise/arxentina-2025-habitar-a-fenda/", "c": "ar"}, {"s": "iga", "d": "2025-08-21", "t": "De quen é Boca?: o club como espello das tensións da Arxentina", "u": "https://www.igadi.gal/analise/de-quen-e-boca-o-club-como-espello-das-tensions-da-arxentina/", "c": "ar"}, {"s": "iga", "d": "2025-05-15", "t": "(500) Days of Milei", "u": "https://www.igadi.gal/analise/500-days-of-milei/", "c": "ar"}, {"s": "fc", "d": "2024-07-25", "o": "Fundación Carolina · Blog Iberoamérica Global", "t": "Democracia en América Latina: un viaje desde los ideales revolucionarios hasta los desafíos del siglo XXI", "u": "https://www.fundacioncarolina.es/democracia-en-america-latina-un-viaje-desde-los-ideales-revolucionarios-hasta-los-desafios-del-siglo-xxi/"}];
-// Academia (Google Scholar). y: solo se conoce el año
-const acad=[
-{s:"aca",d:"2026-11-27",j:"Revista Española de Ciencia Política",t:"¿Democracias que satisfacen? Factores de apoyo hacia la democracia en el Cono Sur americano en 2023",p:"Mila-Maldonado, A. del C., López-Díaz, I. y Mo Groba, D. (72), 185-211.",u:"https://doi.org/10.21308/recp.72.07"},
-{s:"aca",d:"2026-02-26",j:"Universitas XXI",t:"Percepciones ciudadanas y Relaciones Internacionales en América Latina: una revisión sistemática de literatura (2020-2025)",p:"Mila-Maldonado, A., Mila-Maldonado, J. A. y López-Díaz, I. 44, 177-203.",u:"https://doi.org/10.17163/uni.n44.2026.07"},
-{s:"aca",d:"2025-03-21",j:"IGADI Annual Report 2024-2025",t:"América Latina… ¿no seu labirinto?",p:"Mila-Maldonado, A. y López-Díaz, I.",u:""},
-{s:"aca",d:"2025-02-25",j:"Tirant lo Blanch",t:"Satisfacción con la democracia y el rol del voto joven en Argentina y Brasil",p:"Mila-Maldonado, J. A., López-Díaz, I., Mila-Maldonado, A. y López-López, P. C. En Política, comunicación y derechos en la era digital, vol. 1, 325-346.",u:""},
-{s:"aca",d:"2024-06-27",j:"RIPS: Revista de Investigaciones Políticas y Sociológicas",t:"Seguridad, migración y satisfacción con la democracia en América Latina: el caso de los países andinos",p:"Mila-Maldonado, A. y López-Díaz, I. 23(1), 1-21.",u:"https://doi.org/10.15304/rips.23.1.9868"},
-{s:"aca",d:"2021-12-28",j:"MARCO (Márketing y Comunicación Política)",t:"Identidad e ideología en Cataluña. Componente de voto a los principales partidos catalanes",p:"López-Díaz, I. 7, 1-19.",u:"https://doi.org/10.15304/marco.id6140"}
-];
-// Medios
-const media=[
-{s:"med",d:"2026-09-29",o:"IGADI y UNED Pontevedra",t:"Entrevista en «La Unión Europea desde una perspectiva Glocal» (III edición)",p:"Entrevista de Daniel González Palau",u:"https://www.youtube.com/watch?v=9dOwup3TBv4&t=1830s"},
-{s:"med",d:"2026-10-28",t:"«Tras a derrota da primeira volta Lula convenceuse de que había que traballar doutra forma nas redes»",o:"Praza.gal",p:"Entrevista de Marcos Pérez Pena",u:"https://praza.gal/mundo/tras-a-derrota-da-primeira-volta-lula-convenceuse-de-que-habia-que-traballar-doutra-forma-nas-redes"},
-{s:"med",d:"2026-11-27",o:"20minutos",t:"«Sánchez aprendió la lección, Feijóo fue presidenciable»: los politólogos analizan las actuaciones de los 4 candidatos en el debate",p:"Entrevista de Jacobo Alcutén",u:"https://www.20minutos.es/nacional/sanchez-aprendio-leccion-feijoo-fue-presidenciable-los-politologos-analizan-las-actuaciones-los-4-candidatos-debate_7066590_0.html"},
-{s:"med",d:"2026-11-29",o:"El Mundo",t:"El voto dividido de la disidencia chavista en Madrid: «Somos los inmigrantes que más cotizan a la seguridad social»",p:"Reportaje de Juan Diego Madueño",u:"https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b17f6fc6c83a4658b458b.html"}
-];
-// Congresos. c: código de país (es, ar, uy, jp). Completa fecha y ciudad cuando las confirmes
-const conf=[
-{c:"jp",d:"2026-11-29",t:"Reunión de la Sección de Investigación del Este de Japón, AJEL",p:"Universidad de Tokio · 29 de noviembre"},
-{c:"es",d:"2026-09-09",t:"XVIII Congreso de la AECPA",p:"Universidad de Granada · 9-11 de septiembre · tres comunicaciones"},
-{c:"br",d:"2026-09-08",t:"ICOMTA 2026, VI International Conference on Communication and Applied Technologies",p:"Universidade Federal da Paraíba · João Pessoa · 8-10 de septiembre"},
-{c:"jp",d:"2026-01-11",t:"Reunión de la Sección de Investigación del Oeste de Japón, AJEL",p:"Asociación Japonesa de Estudios Latinoamericanos · comentarista · 11 de enero"},
-{c:"uy",d:"2025-12-03",t:"IX Congreso Uruguayo de Ciencia Política (AUCiP)",p:"Universidad de la República · Montevideo · 3-5 de diciembre"},
-{c:"ar",d:"2025-07-23",t:"XVII Congreso Nacional de Ciencia Política (SAAP)",p:"Universidad Nacional de Rosario · 23-26 de julio"},
-{c:"pe",d:"2024-09-04",t:"ICOMTA 2024, International Conference on Communication and Applied Technologies",p:"Universidad Peruana de Ciencias Aplicadas · Lima · 4-6 de septiembre"},
-{c:"es",d:"2024-07-22",t:"XVII Congreso de la AECPA",p:"Universidad de Burgos · 22-24 de julio"}
-];
-const FL={
-es:'<svg class="flag" viewBox="0 0 3 2" aria-label="España"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg>',
-ar:'<svg class="flag" viewBox="0 0 3 2" aria-label="Argentina"><rect width="3" height="2" fill="#74acdf"/><rect y=".667" width="3" height=".667" fill="#fff"/><circle cx="1.5" cy="1" r=".2" fill="#f6b40e"/></svg>',
-uy:'<svg class="flag" viewBox="0 0 27 18" aria-label="Uruguay"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116"/></svg>',
-br:'<svg class="flag" viewBox="0 0 20 14" aria-label="Brasil"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.7 18.3 7 10 12.3 1.7 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>',
-pe:'<svg class="flag" viewBox="0 0 3 2" aria-label="Perú"><rect width="3" height="2" fill="#d91023"/><rect x="1" width="1" height="2" fill="#fff"/></svg>',
-co:'<svg class="flag" viewBox="0 0 3 2" aria-label="Colombia"><rect width="3" height="2" fill="#ce1126"/><rect width="3" height="1.5" fill="#003893"/><rect width="3" height="1" fill="#fcd116"/></svg>',
-ve:'<svg class="flag" viewBox="0 0 3 2" aria-label="Venezuela"><rect width="3" height="2" fill="#cf142b"/><rect width="3" height="1.333" fill="#00247d"/><rect width="3" height=".667" fill="#ffcc00"/><g fill="#fff">'+Array.from({length:8},(_,k)=>{const t=Math.PI*(0.15+0.7*k/7);return `<circle cx="${(1.5-0.42*Math.cos(t)).toFixed(3)}" cy="${(1.18-0.42*Math.sin(t)).toFixed(3)}" r=".045"/>`}).join("")+'</g></svg>',
-cr:'<svg class="flag" viewBox="0 0 10 6" aria-label="Costa Rica"><rect width="10" height="6" fill="#002b7f"/><rect y="1" width="10" height="4" fill="#fff"/><rect y="2" width="10" height="2" fill="#ce1126"/></svg>',
-in:'<svg class="flag" viewBox="0 0 3 2" aria-label="India"><rect width="3" height="2" fill="#138808"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#ff9933"/><circle cx="1.5" cy="1" r=".25" fill="none" stroke="#000080" stroke-width=".05"/></svg>',
-eu:'<svg class="flag" viewBox="0 0 3 2" aria-label="Unión Europea"><rect width="3" height="2" fill="#003399"/><g fill="#ffcc00">'+Array.from({length:12},(_,k)=>`<circle cx="${(1.5+0.6*Math.sin(k*Math.PI/6)).toFixed(3)}" cy="${(1-0.6*Math.cos(k*Math.PI/6)).toFixed(3)}" r=".07"/>`).join("")+'</g></svg>',
-jp:'<svg class="flag" viewBox="0 0 3 2" aria-label="Japón"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#bc002d"/></svg>'
-};
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MES=["ene.","feb.","mar.","abr.","mayo","jun.","jul.","ago.","sept.","oct.","nov.","dic."];
-const fmt=(i,noY)=>{if(!i.d)return"";if(i.y)return i.d;const [Y,M,D]=i.d.split("-");const m=MES[+M-1];const yy=noY?"":" "+Y;return i.m||!D?m+yy:(+D)+" "+m+yy;};
-const key=i=>i.y?i.d+"-01-01":i.m?i.d+"-15":(i.d||"");
-const title=i=>i.u?`<a href="${esc(i.u)}">${esc(i.t)}</a>`:`<b>${esc(i.t)}</b>`;
-const srcOf=i=>i.o||i.j||N[i.s]||i.s;
-const row=(i,withDate=true,noY=false)=>`<li>${withDate?`<time datetime="${esc(i.d)}">${esc(fmt(i,noY))}${i.d?"":'<span class="pend">[falta la fecha]</span>'}</time>`:""}<div><span class="src">${esc(srcOf(i))}${i.s==="cong"&&i.c&&FL[i.c]?" "+FL[i.c]:""}</span>`+(i.s==="x"
-?`<a class="tw" href="${esc(i.u)}">${esc(i.t)}</a>`
-:`${title(i)}${i.p?`<small>${esc(i.p)}</small>`:""}`)+`</div></li>`;
-const crow=i=>`<li><div><b>${FL[i.c]||""}${esc(i.t)}</b><small>${esc(i.p)}</small></div></li>`;
-const by=a=>a.slice().sort((x,y)=>key(y).localeCompare(key(x)));
-// Lista simple: 5 visibles y el resto en «Ver más»
-const plain=(list,fn)=>`<ul class="idx">${list.slice(0,5).map(fn).join("")}</ul>`+(list.length>5?`<details class="more"><summary>Ver más</summary><ul class="idx">${list.slice(5).map(fn).join("")}</ul></details>`:"");
-// Lista por años: 5 visibles agrupadas por año y el resto en «Ver más»
-const years=(list,fn)=>{let out="",y="";for(const i of list){const yy=key(i).slice(0,4);if(yy!==y){if(y)out+="</ul>";out+=`<h3 class="yr">${esc(yy)}</h3><ul class="idx nod">`;y=yy}out+=fn(i)}return out+(y?"</ul>":"")};
-const grouped=(list,fn)=>years(list.slice(0,5),fn)+(list.length>5?`<details class="more"><summary>Ver más</summary>${years(list.slice(5),fn)}</details>`:"");
-// Pestañas por año (Academia y Congresos): al pulsar un año se ven solo sus entradas
-const yearSel={};
-const tabsByYear=(id,list,fn)=>{
-const el=document.getElementById(id);
-const ys=[...new Set(list.map(i=>key(i).slice(0,4)))];
-if(!ys.includes(yearSel[id]))yearSel[id]=ys[0];
-const sel=yearSel[id];
-el.innerHTML=`<div class="filters years" role="group" aria-label="Elegir año">${ys.map(y=>`<button type="button" data-y="${esc(y)}" aria-pressed="${y===sel}">${esc(y)}</button>`).join("")}</div>`+plain(list.filter(i=>key(i).startsWith(sel)),fn);
-el.querySelectorAll("button[data-y]").forEach(b=>b.addEventListener("click",()=>{yearSel[id]=b.dataset.y;tabsByYear(id,list,fn)}));
-};
-
-const render=()=>{
-const div=by(items.filter(i=>i.s!=="med"));
-const med=by(media.concat(items.filter(i=>i.s==="med")));
-// Lo último: las 5 cosas más recientes de todas las secciones (divulgación, medios, academia y congresos), de más a menos reciente
-const cf=conf.map(i=>({s:"cong",d:i.d,o:"Congreso",t:i.t,p:i.p,c:i.c,u:""}));
-document.getElementById("latest").innerHTML=by(div.filter(i=>i.s!=="x").concat(med.filter(i=>i.d),acad,cf)).slice(0,5).map(i=>row(i)).join("");
-tabsByYear("acad",by(acad),i=>row(i,true,true));
-tabsByYear("conf",by(conf),crow);
-document.getElementById("media").innerHTML=plain(med,i=>row(i));
-tabsByYear("feed",div,i=>row(i,true,true));
-};
-render();
-fetch("data/feed.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-if(Array.isArray(j.items)&&j.items.length){items=j.items;render();}
-}).catch(()=>{});
-}
-</script>
-<script>
-(function(){
-  var nav=document.querySelector('nav');
-  function setH(){document.documentElement.style.setProperty('--navh',(nav.offsetHeight+8)+'px');}
-  setH();addEventListener('resize',setH);
-  document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var t=document.getElementById(a.getAttribute('href').slice(1));
-      if(!t)return;
-      e.preventDefault();
-      var y=t.id==='inicio'?0:t.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8;
-      window.scrollTo({top:y,behavior:'smooth'});
-      try{history.replaceState(null,'',a.getAttribute('href'));}catch(_){}
-    });
-  });
-})();
-</script>
+<script src="data/listas.js"></script>
+<script src="assets/site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e2132eb599945d89e6cb9422fa20f14"}'></script><!-- End Cloudflare Web Analytics -->
 <script data-goatcounter="https://drnight96.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>
-// Estadísticas (GoatCounter): cuenta como «eventos» las descargas del CV, los clics en enlaces y los botones de año
-document.addEventListener("click",function(e){
-  var el=e.target.closest("a,button,summary");if(!el)return;
-  var path=null,title=(el.textContent||el.title||"").trim().slice(0,120);
-  if(el.tagName==="A"){
-    var h=el.getAttribute("href")||"";
-    if(/\.pdf$/i.test(h))path="descarga-cv";
-    else if(h.indexOf("mailto:")===0)path="correo";
-    else if(/^https?:/i.test(h)&&el.hostname!==location.hostname)path="enlace-"+el.hostname.replace(/^www\./,"");
-    if(!title)title=el.title||h;
-  }else if(el.dataset&&el.dataset.y){
-    var c=el.closest("section[id]");path="año-"+(c?c.id:"")+"-"+el.dataset.y;
-  }else if(el.tagName==="SUMMARY"){
-    var s2=el.closest("section[id],div.block[id]");path="ver-mas-"+(s2?s2.id:"");
-  }
-  if(path&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true});
-},true);
-</script>
 </body>
 </html>
