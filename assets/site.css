@@ -112,3 +112,4 @@ nav ul{margin-left:auto}
 @media(max-width:600px){nav .wrap{position:relative}nav ul{margin-left:0}.lang{position:absolute;top:11px;right:max(4vw,10px);margin-left:0;font-size:13px}.lang a,.lang span{padding:5px 7px}}
 /* Idioma original de cada pieza (solo en la versión inglesa) */
 .lg{font-weight:400;color:var(--soft);font-size:14px;white-space:nowrap}
+.src .logo{width:1.1em;height:1.1em;margin:0 7px 0 0;vertical-align:-3px;border-radius:4px;object-fit:contain}
