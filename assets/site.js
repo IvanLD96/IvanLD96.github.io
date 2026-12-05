@@ -46,7 +46,7 @@ const key=i=>i.y?i.d+"-01-01":i.m?i.d+"-15":(i.d||"");
 const lg=i=>{if(!EN)return"";const l=i.l||LANG_DEF[i.s];return TX.langs[l]?` <span class="lg">(${TX.langs[l]})</span>`:""};
 const title=i=>(i.u?`<a href="${esc(i.u)}">${esc(g(i,"t"))}</a>`:`<b>${esc(g(i,"t"))}</b>`)+lg(i);
 const srcOf=i=>g(i,"o")||g(i,"j")||TX.src[i.s]||i.s;
-const row=(i,withDate=true,noY=false)=>`<li>${withDate?`<time datetime="${esc(i.d)}">${esc(fmt(i,noY))}${i.d?"":`<span class="pend">${TX.nodate}</span>`}</time>`:""}<div><span class="src">${esc(srcOf(i))}${i.s==="cong"&&i.c&&FL[i.c]?" "+FL[i.c]:""}</span>`+(i.s==="x"
+const row=(i,withDate=true,noY=false)=>`<li>${withDate?`<time datetime="${esc(i.d)}">${esc(fmt(i,noY))}${i.d?"":`<span class="pend">${TX.nodate}</span>`}</time>`:""}<div><span class="src">${i.f?`<img class="logo" src="${esc(new URL("img/medios/"+i.f+".png",ROOT).href)}" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">`:""}${esc(srcOf(i))}${i.s==="cong"&&i.c&&FL[i.c]?" "+FL[i.c]:""}</span>`+(i.s==="x"
 ?`<a class="tw" href="${esc(i.u)}">${esc(i.t)}</a>`
 :`${title(i)}${g(i,"p")?`<small>${esc(g(i,"p"))}</small>`:""}`)+`</div></li>`;
 const crow=i=>`<li><div><b>${FL[i.c]||""}${esc(g(i,"t"))}</b><small>${esc(g(i,"p"))}</small></div></li>`;
