@@ -2,6 +2,13 @@
  "_nota": "Entradas añadidas a mano. El script las mezcla siempre con lo que descarga. Añade aquí las piezas que no salgan en ningún RSS. Campos: s (tab, iga o x), d (AAAA-MM-DD), t (título), u (enlace), p (subtítulo opcional).",
  "items": [
   {
+   "s": "iga",
+   "d": "2026-12-07",
+   "t": "Un presidente cada vez máis só – Primeiro ano de goberno de Rodrigo Paz en Bolivia",
+   "u": "https://www.igadi.gal/analise/un-presidente-cada-vez-mais-so-primeiro-ano-de-goberno-de-rodrigo-paz-en-bolivia/",
+   "c": "bo"
+  },
+  {
    "s": "tab",
    "d": "2026-11-22",
    "t": "¿Qué provincias decidirán la mayoría? | Elecciones 29N",

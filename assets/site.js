@@ -10,13 +10,13 @@ const TX=EN?{
   cong:"Conference",more:"See more",years:"Choose year",nodate:"[date missing]",
   months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sept","Oct","Nov","Dec"],
   langs:{es:"in Spanish",gl:"in Galician",pt:"in Portuguese"},
-  countries:{es:"Spain",ar:"Argentina",uy:"Uruguay",br:"Brazil",pe:"Peru",co:"Colombia",ve:"Venezuela",cr:"Costa Rica",in:"India",eu:"European Union",jp:"Japan"}
+  countries:{es:"Spain",ar:"Argentina",uy:"Uruguay",br:"Brazil",pe:"Peru",co:"Colombia",ve:"Venezuela",cr:"Costa Rica",in:"India",eu:"European Union",jp:"Japan",bo:"Bolivia"}
 }:{
   src:{tab:"El Tablero Político",iga:"IGADI",x:"X",fc:"Fundación Carolina",med:"En medios",aca:"Academia"},
   cong:"Congreso",more:"Ver más",years:"Elegir año",nodate:"[falta la fecha]",
   months:["ene.","feb.","mar.","abr.","mayo","jun.","jul.","ago.","sept.","oct.","nov.","dic."],
   langs:{},
-  countries:{es:"España",ar:"Argentina",uy:"Uruguay",br:"Brasil",pe:"Perú",co:"Colombia",ve:"Venezuela",cr:"Costa Rica",in:"India",eu:"Unión Europea",jp:"Japón"}
+  countries:{es:"España",ar:"Argentina",uy:"Uruguay",br:"Brasil",pe:"Perú",co:"Colombia",ve:"Venezuela",cr:"Costa Rica",in:"India",eu:"Unión Europea",jp:"Japón",bo:"Bolivia"}
 };
 // Idioma original por fuente, si la entrada no trae «l»
 const LANG_DEF={tab:"es",iga:"gl",fc:"es"};
@@ -30,6 +30,7 @@ es:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.es+'"><rect width="3" h
 ar:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.ar+'"><rect width="3" height="2" fill="#74acdf"/><rect y=".667" width="3" height=".667" fill="#fff"/><circle cx="1.5" cy="1" r=".2" fill="#f6b40e"/></svg>',
 uy:'<svg class="flag" viewBox="0 0 27 18" aria-label="'+CN.uy+'"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116"/></svg>',
 br:'<svg class="flag" viewBox="0 0 20 14" aria-label="'+CN.br+'"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.7 18.3 7 10 12.3 1.7 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>',
+bo:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.bo+'"><rect width="3" height="2" fill="#007934"/><rect width="3" height="1.333" fill="#f9e300"/><rect width="3" height=".667" fill="#d52b1e"/></svg>',
 pe:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.pe+'"><rect width="3" height="2" fill="#d91023"/><rect x="1" width="1" height="2" fill="#fff"/></svg>',
 co:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.co+'"><rect width="3" height="2" fill="#ce1126"/><rect width="3" height="1.5" fill="#003893"/><rect width="3" height="1" fill="#fcd116"/></svg>',
 ve:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.ve+'"><rect width="3" height="2" fill="#cf142b"/><rect width="3" height="1.333" fill="#00247d"/><rect width="3" height=".667" fill="#ffcc00"/><g fill="#fff">'+Array.from({length:8},(_,k)=>{const t=Math.PI*(0.15+0.7*k/7);return `<circle cx="${(1.5-0.42*Math.cos(t)).toFixed(3)}" cy="${(1.18-0.42*Math.sin(t)).toFixed(3)}" r=".045"/>`}).join("")+'</g></svg>',
