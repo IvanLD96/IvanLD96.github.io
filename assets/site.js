@@ -100,7 +100,7 @@ document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
 const SEC={top:"inicio",latest:"ultimo",publications:"academia",conferences:"congresos",analysis:"divulgacion",media:"medios",contact:"contacto"};
 
 // Estadísticas (Umami): cuenta como «eventos» las descargas del CV, los clics en el correo y en los enlaces,
-// el cambio de idioma, los botones de año y «Ver más». El idioma de la página va como dato aparte.
+// el cambio de idioma, los clics en el menú superior, los botones de año y «Ver más». El idioma de la página va como dato aparte.
 document.addEventListener("click",e=>{
   const el=e.target.closest("a,button,summary");if(!el)return;
   let path=null,ttl=(el.textContent||el.title||"").trim().slice(0,120);
@@ -109,6 +109,7 @@ document.addEventListener("click",e=>{
     if(/\.pdf$/i.test(h))path="descarga-cv";
     else if(h.indexOf("mailto:")===0)path="correo";
     else if(el.classList.contains("switch"))path="cambio-idioma";
+    else if(h.charAt(0)==="#"&&el.closest("nav")){const id=h.slice(1);path="menu-"+(SEC[id]||id);}
     else if(/^https?:/i.test(h)&&el.hostname!==location.hostname)path="enlace-"+el.hostname.replace(/^www\./,"");
     if(!ttl)ttl=el.title||h;
   }else if(el.dataset&&el.dataset.y){
@@ -134,4 +135,21 @@ if("IntersectionObserver" in window){
   }),{rootMargin:"-40% 0px -40% 0px"});
   document.querySelectorAll("header[id],div.block[id],section[id]").forEach(s=>io.observe(s));
 }
+
+// Umami: profundidad de lectura. Cuenta «scroll-50», «scroll-75» y «scroll-100» la primera vez
+// que la persona baja hasta la mitad, tres cuartos o el final de la página (una vez por visita).
+(function(){
+  const marks=[50,75,100],done={};let tk=false;
+  function check(){
+    tk=false;
+    const d=document.documentElement,max=d.scrollHeight-window.innerHeight;
+    const pct=max>0?Math.round((window.scrollY||d.scrollTop)/max*100):100;
+    marks.forEach(m=>{
+      if(!done[m]&&pct>=m-2&&window.umami&&window.umami.track){done[m]=1;window.umami.track("scroll-"+m,{idioma:EN?"en":"es"});}
+    });
+    if(marks.every(m=>done[m]))window.removeEventListener("scroll",onScroll);
+  }
+  function onScroll(){if(!tk){tk=true;requestAnimationFrame(check);}}
+  window.addEventListener("scroll",onScroll,{passive:true});
+})();
 }

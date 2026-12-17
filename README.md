@@ -78,5 +78,36 @@ La publicación de ICOMTA (en prensa) sigue fuera hasta confirmar autores, revis
 
 ## Estadísticas
 
-- **Umami** (cloud.umami.is): visitas y eventos. Clics: `descarga-cv`, `correo`, `cambio-idioma`, `enlace-<dominio>`, `año-<sección>-<año>`, `ver-mas-<sección>`. Lectura: `lee-<sección>` cuando una sección pasa 10 segundos en el centro de la pantalla. Todos llevan el dato `idioma` (`es` o `en`).
+- **Umami** (cloud.umami.is): visitas y eventos. Clics: `descarga-cv`, `correo`, `cambio-idioma`, `enlace-<dominio>`, `menu-<sección>` (menú superior), `año-<sección>-<año>`, `ver-mas-<sección>`. Lectura: `lee-<sección>` cuando una sección pasa 10 segundos en el centro de la pantalla, y `scroll-50`, `scroll-75` y `scroll-100` cuando se baja hasta la mitad, tres cuartos o el final de la página. Todos llevan el dato `idioma` (`es` o `en`). El script solo cuenta visitas a `ivanlopezdiaz.com` (`data-domains`), así que las pruebas en local o en copias no ensucian los datos.
+
+### Excluir tus propias visitas
+
+En cada navegador y dispositivo desde el que visites la web, abre ivanlopezdiaz.com, pulsa F12 (en el móvil no se puede; ahí basta con no darle importancia a una o dos visitas), ve a la pestaña «Consola», escribe esta línea y pulsa Intro:
+
+```js
+localStorage.setItem("umami.disabled", 1)
+```
+
+A partir de ahí Umami no cuenta tus visitas en ese navegador. Para deshacerlo: `localStorage.removeItem("umami.disabled")`. Si borras los datos del navegador hay que repetirlo.
+
+### Enlaces con UTM
+
+Para saber de dónde llega la gente, pon en cada sitio un enlace propio. Umami los agrupa en el apartado «UTM». Usa siempre los mismos nombres, en minúscula.
+
+| Dónde | Enlace |
+|---|---|
+| Biografía de X | `https://ivanlopezdiaz.com/?utm_source=x&utm_medium=bio` |
+| Tuits que enlacen la web | `https://ivanlopezdiaz.com/?utm_source=x&utm_medium=post` |
+| LinkedIn (perfil) | `https://ivanlopezdiaz.com/?utm_source=linkedin&utm_medium=perfil` |
+| ORCID | `https://ivanlopezdiaz.com/?utm_source=orcid&utm_medium=perfil` |
+| Google Scholar | `https://ivanlopezdiaz.com/?utm_source=scholar&utm_medium=perfil` |
+| ResearchGate | `https://ivanlopezdiaz.com/?utm_source=researchgate&utm_medium=perfil` |
+| Academia.edu | `https://ivanlopezdiaz.com/?utm_source=academia&utm_medium=perfil` |
+| Ficha de la UAM | `https://ivanlopezdiaz.com/?utm_source=uam&utm_medium=perfil` |
+| Firma de correo | `https://ivanlopezdiaz.com/?utm_source=correo&utm_medium=firma` |
+| Bio de autor en El Tablero | `https://ivanlopezdiaz.com/?utm_source=eltablero&utm_medium=bio` |
+| Bio de autor en IGADI | `https://ivanlopezdiaz.com/?utm_source=igadi&utm_medium=bio` |
+| Diapositivas o pósteres de congresos | `https://ivanlopezdiaz.com/?utm_source=congreso&utm_medium=diapositiva&utm_campaign=NOMBRE-CONGRESO` |
+
+Para la versión inglesa, cambia `ivanlopezdiaz.com/` por `ivanlopezdiaz.com/en/` y deja igual el resto.
 - **Cloudflare Web Analytics**: visitas y velocidad de carga (Web Vitals).
