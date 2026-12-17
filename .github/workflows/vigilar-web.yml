@@ -4,7 +4,7 @@ name: Vigilar la web
 # y GitHub manda un correo (Settings → Notifications → Actions en tu cuenta de GitHub).
 # Qué revisa:
 #   1. Que las dos páginas (ES y EN) responden y muestran tu nombre.
-#   2. Que el script de Umami sigue en las dos páginas.
+#   2. Que el script de Umami sigue en las dos páginas y que el Worker de Cloudflare lo sirve.
 #   3. Que los dos CV en PDF se pueden descargar.
 #   4. Que el certificado HTTPS no caduca en menos de 14 días.
 #   5. Que el proceso diario «Actualizar cronología» ha terminado bien en las últimas 36 horas.
@@ -28,9 +28,14 @@ jobs:
           for url in "https://ivanlopezdiaz.com/" "https://ivanlopezdiaz.com/en/"; do
             html=$(curl -fsSL --retry 3 --retry-delay 20 --max-time 30 "$url") || { echo "::error::No responde: $url"; exit 1; }
             echo "$html" | grep -q "López-Díaz" || { echo "::error::$url responde, pero no aparece tu nombre"; exit 1; }
-            echo "$html" | grep -q "cloud.umami.is/script.js" || { echo "::error::Falta el script de Umami en $url"; exit 1; }
+            echo "$html" | grep -q "m.ivanlopezdiaz.com/p.js" || { echo "::error::Falta el script de Umami en $url"; exit 1; }
             echo "OK $url"
           done
+
+      - name: Umami a través de m.ivanlopezdiaz.com (Worker de Cloudflare)
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 --max-time 30 "https://m.ivanlopezdiaz.com/p.js" | grep -q "umami" || { echo "::error::m.ivanlopezdiaz.com/p.js no sirve el script de Umami (revisa el Worker en Cloudflare)"; exit 1; }
+          echo "OK m.ivanlopezdiaz.com/p.js"
 
       - name: CV en PDF
         run: |
