@@ -91,6 +91,10 @@ localStorage.setItem("umami.disabled", 1)
 
 A partir de ahí Umami no cuenta tus visitas en ese navegador. Para deshacerlo: `localStorage.removeItem("umami.disabled")`. Si borras los datos del navegador hay que repetirlo.
 
+### Enlaces cortos (los que se pegan en los perfiles)
+
+Cada carpeta `x/`, `linkedin/`, `orcid/`, `scholar/`, `researchgate/`, `academia/`, `uam/`, `correo/`, `tablero/` e `igadi/` tiene una página que redirige al momento a la portada con su UTM. Así en el perfil se ve una dirección corta (por ejemplo `ivanlopezdiaz.com/x`) y Umami sigue sabiendo de dónde llega cada visita. Para añadir otra, copia una carpeta y cambia `utm_source` y `utm_medium` en su `index.html`.
+
 ### Enlaces con UTM
 
 Para saber de dónde llega la gente, pon en cada sitio un enlace propio. Umami los agrupa en el apartado «UTM». Usa siempre los mismos nombres, en minúscula.
