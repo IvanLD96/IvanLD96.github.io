@@ -1,0 +1,60 @@
+name: Vigilar la web
+
+# Comprueba cada 3 horas que la web funciona. Si algo falla, el proceso sale en rojo
+# y GitHub manda un correo (Settings → Notifications → Actions en tu cuenta de GitHub).
+# Qué revisa:
+#   1. Que las dos páginas (ES y EN) responden y muestran tu nombre.
+#   2. Que el script de Umami sigue en las dos páginas.
+#   3. Que los dos CV en PDF se pueden descargar.
+#   4. Que el certificado HTTPS no caduca en menos de 14 días.
+#   5. Que el proceso diario «Actualizar cronología» ha terminado bien en las últimas 36 horas.
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"   # cada 3 horas, en el minuto 41
+  workflow_dispatch:          # botón «Run workflow» para lanzarlo a mano
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Páginas en español e inglés
+        run: |
+          set -e
+          for url in "https://ivanlopezdiaz.com/" "https://ivanlopezdiaz.com/en/"; do
+            html=$(curl -fsSL --retry 3 --retry-delay 20 --max-time 30 "$url") || { echo "::error::No responde: $url"; exit 1; }
+            echo "$html" | grep -q "López-Díaz" || { echo "::error::$url responde, pero no aparece tu nombre"; exit 1; }
+            echo "$html" | grep -q "cloud.umami.is/script.js" || { echo "::error::Falta el script de Umami en $url"; exit 1; }
+            echo "OK $url"
+          done
+
+      - name: CV en PDF
+        run: |
+          set -e
+          for f in "CV%20-%20Iv%C3%A1n%20L%C3%B3pez%20D%C3%ADaz%20(ES).pdf" "CV%20-%20Iv%C3%A1n%20L%C3%B3pez%20D%C3%ADaz%20(EN).pdf"; do
+            curl -fsSI --retry 3 --retry-delay 20 --max-time 30 "https://ivanlopezdiaz.com/cv/$f" > /dev/null || { echo "::error::No se puede descargar cv/$f"; exit 1; }
+            echo "OK cv/$f"
+          done
+
+      - name: Certificado HTTPS
+        run: |
+          set -e
+          fin=$(echo | openssl s_client -servername ivanlopezdiaz.com -connect ivanlopezdiaz.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          dias=$(( ( $(date -d "$fin" +%s) - $(date +%s) ) / 86400 ))
+          echo "El certificado caduca el $fin (quedan $dias días)"
+          [ "$dias" -ge 14 ] || { echo "::error::El certificado HTTPS caduca en $dias días"; exit 1; }
+
+      - name: Proceso diario de la cronología
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ultima=$(gh api "repos/${{ github.repository }}/actions/workflows/actualizar-feed.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].updated_at')
+          [ -n "$ultima" ] && [ "$ultima" != "null" ] || { echo "::error::No hay ninguna ejecución correcta de «Actualizar cronología»"; exit 1; }
+          horas=$(( ( $(date +%s) - $(date -d "$ultima" +%s) ) / 3600 ))
+          echo "Última actualización correcta: $ultima (hace $horas horas)"
+          [ "$horas" -le 36 ] || { echo "::error::«Actualizar cronología» lleva $horas horas sin terminar bien"; exit 1; }

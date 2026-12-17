@@ -22,6 +22,7 @@ Web estática alojada gratis en GitHub Pages. Cada día, un proceso automático 
 | `data/manual.json` | Entradas añadidas a mano (las de IGADI, por ejemplo). |
 | `data/config.json` | Fuentes que lee el script cada día. |
 | `scripts/update_feed.py` | Script de actualización. Usa solo Python estándar. |
+| `.github/workflows/vigilar-web.yml` | Cada 3 horas comprueba que la web y los CV responden, que está el script de Umami, que el certificado HTTPS no va a caducar y que el proceso diario ha funcionado en las últimas 36 horas. Si algo falla, sale en rojo en «Actions» y GitHub te avisa por correo. |
 | `.github/workflows/actualizar-feed.yml` | Ejecuta el script cada día a las 06:17 (hora de Madrid en invierno) y reescribe las listas del HTML. También se lanza solo, sin descargar nada, cuando cambian `data/listas.js` o `assets/site.js`. |
 
 ## Paso 1. Publicar la web (gratis)
