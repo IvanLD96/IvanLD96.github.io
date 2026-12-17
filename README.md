@@ -93,7 +93,7 @@ A partir de ahí Umami no cuenta tus visitas en ese navegador. Para deshacerlo: 
 
 ### Enlaces cortos (los que se pegan en los perfiles)
 
-Cada carpeta `x/`, `linkedin/`, `orcid/`, `scholar/`, `researchgate/`, `academia/`, `uam/`, `correo/`, `tablero/` e `igadi/` tiene una página que redirige al momento a la portada con su UTM. Así en el perfil se ve una dirección corta (por ejemplo `ivanlopezdiaz.com/x`) y Umami sigue sabiendo de dónde llega cada visita. Para añadir otra, copia una carpeta y cambia `utm_source` y `utm_medium` en su `index.html`.
+Cada carpeta `x/`, `linkedin/`, `orcid/`, `scholar/`, `researchgate/`, `academia/`, `uam/`, `correo/`, `tablero/` e `igadi/` tiene una página que envía a Umami el evento `origen-<sitio>` (por ejemplo `origen-orcid`) y lleva al momento a la portada. En el perfil se ve una dirección corta (`ivanlopezdiaz.com/orcid`) y en Umami, en «Events», se ve de dónde llegó cada visita. Se usa un evento en vez de `?utm_` porque muchos bloqueadores borran esos parámetros. Para añadir otro sitio, copia una carpeta y cambia el nombre del evento en su `index.html`.
 
 ### Enlaces con UTM
 
