@@ -117,7 +117,16 @@ document.addEventListener("click",e=>{
   }else if(el.tagName==="SUMMARY"){
     const s2=el.closest("section[id],div.block[id]");path="ver-mas-"+(s2?(SEC[s2.id]||s2.id):"");
   }
-  if(path&&window.umami&&window.umami.track)window.umami.track(path.slice(0,50),{idioma:EN?"en":"es",texto:ttl});
+  if(path&&window.umami&&window.umami.track){
+    window.umami.track(path.slice(0,50),{idioma:EN?"en":"es",texto:ttl});
+    // Además, un evento por tipo de contenido para los objetivos de Umami:
+    // abre-publicacion (Academia), abre-divulgacion, abre-medio (En medios), abre-ultimo (Lo último).
+    if(path.indexOf("enlace-")===0){
+      const sb=el.closest("section[id],div.block[id]"),sid=sb?(SEC[sb.id]||sb.id):"";
+      const tipo={academia:"abre-publicacion",divulgacion:"abre-divulgacion",medios:"abre-medio",ultimo:"abre-ultimo"}[sid];
+      if(tipo)window.umami.track(tipo,{idioma:EN?"en":"es",texto:ttl,destino:el.hostname.replace(/^www\./,"")});
+    }
+  }
 },true);
 
 // Umami: secciones leídas. Cuenta «lee-<sección>» cuando una sección ocupa el centro de la pantalla
