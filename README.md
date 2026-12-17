@@ -79,7 +79,9 @@ La publicación de ICOMTA (en prensa) sigue fuera hasta confirmar autores, revis
 
 ## Estadísticas
 
-- **Umami** (cloud.umami.is): visitas y eventos. Clics: `descarga-cv`, `correo`, `cambio-idioma`, `enlace-<dominio>`, `menu-<sección>` (menú superior), `año-<sección>-<año>`, `ver-mas-<sección>`. Lectura: `lee-<sección>` cuando una sección pasa 10 segundos en el centro de la pantalla, y `scroll-50`, `scroll-75` y `scroll-100` cuando se baja hasta la mitad, tres cuartos o el final de la página. Todos llevan el dato `idioma` (`es` o `en`). El script se sirve desde `m.ivanlopezdiaz.com` (un Worker de Cloudflare, en Workers & Pages, que reenvía a Umami) para que los bloqueadores de anuncios no lo oculten; si se borra el Worker, Umami deja de medir. Solo cuenta visitas a `ivanlopezdiaz.com` (`data-domains`), así que las pruebas en local o en copias no ensucian los datos.
+- **Umami** (cloud.umami.is): visitas y eventos. Clics: `descarga-cv`, `correo`, `cambio-idioma`, `enlace-<dominio>` (y además `abre-publicacion`, `abre-divulgacion`, `abre-medio` o `abre-ultimo` según la sección),  `menu-<sección>` (menú superior), `año-<sección>-<año>`, `ver-mas-<sección>`. Lectura: `lee-<sección>` cuando una sección pasa 10 segundos en el centro de la pantalla, y `scroll-50`, `scroll-75` y `scroll-100` cuando se baja hasta la mitad, tres cuartos o el final de la página. Todos llevan el dato `idioma` (`es` o `en`). El script se sirve desde `m.ivanlopezdiaz.com` (un Worker de Cloudflare, en Workers & Pages, que reenvía a Umami) para que los bloqueadores de anuncios no lo oculten; si se borra el Worker, Umami deja de medir. Solo cuenta visitas a `ivanlopezdiaz.com` (`data-domains`), así que las pruebas en local o en copias no ensucian los datos.
+
+`404.html` es la página de error: envía el evento `error-404` con la dirección que falló (`ruta`) y de dónde venía la visita (`origen`). Si aparece en Umami, hay un enlace roto que arreglar.
 
 ### Excluir tus propias visitas
 
