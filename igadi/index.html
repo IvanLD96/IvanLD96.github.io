@@ -3,6 +3,25 @@
 <title>Iván López-Díaz</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://ivanlopezdiaz.com/">
-<meta http-equiv="refresh" content="0; url=/?utm_source=igadi&amp;utm_medium=bio">
-<script>location.replace("/?utm_source=igadi&utm_medium=bio"+location.hash);</script>
-</head><body><a href="/?utm_source=igadi&amp;utm_medium=bio">ivanlopezdiaz.com</a></body></html>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+<script>
+// Enlace corto de perfil: registra en Umami el evento «origen-igadi» y lleva a la portada.
+// Se usa un evento y no ?utm_ porque muchos bloqueadores borran los parámetros utm de la dirección.
+(function(){
+  var done=false;
+  function go(){if(done)return;done=true;location.replace("/"+location.hash);}
+  setTimeout(go,1500);
+  var s=document.createElement("script");
+  s.src="https://m.ivanlopezdiaz.com/p.js";
+  s.setAttribute("data-website-id","9edfda19-fd0e-4f07-9cf9-3fc1280a53dc");
+  s.setAttribute("data-host-url","https://m.ivanlopezdiaz.com");
+  s.setAttribute("data-domains","ivanlopezdiaz.com");
+  s.setAttribute("data-auto-track","false");
+  s.onload=function(){
+    try{Promise.resolve(window.umami.track("origen-igadi",{referrer:document.referrer||"directo"})).then(go,go);}catch(e){go();}
+  };
+  s.onerror=go;
+  document.head.appendChild(s);
+})();
+</script>
+</head><body><a href="/">ivanlopezdiaz.com</a></body></html>
