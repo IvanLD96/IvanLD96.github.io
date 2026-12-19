@@ -126,7 +126,7 @@ const CONVERSION=/^(descarga-cv|correo|copia-correo|abre-)/;
 //   - lee al menos dos secciones además de la portada (motivo «lectura»),
 //   - descarga el CV (motivo «cv») o
 //   - pulsa o copia el correo (motivo «contacto»).
-// El Worker decide si avisa por correo: solo si la red es de una universidad, un medio o un organismo público.
+// Sirve para filtrar en Umami las visitas que hacen algo más que mirar la portada.
 function leidas(){try{return JSON.parse(sessionStorage.getItem("umami.leidas")||"[]");}catch(_){return [];}}
 function destacar(motivo){
   if(!(window.umami&&window.umami.track))return;
