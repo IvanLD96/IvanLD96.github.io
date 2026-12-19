@@ -161,4 +161,59 @@ if("IntersectionObserver" in window){
   function onScroll(){if(!tk){tk=true;requestAnimationFrame(check);}}
   window.addEventListener("scroll",onScroll,{passive:true});
 })();
+
+// Umami: de dónde llega cada visita, sin enlaces distintos. Una vez por visita (por pestaña) envía «llegada» con:
+//   fuente   -> sitio de procedencia normalizado (google, x, linkedin, scholar, eltablero, igadi, uam, correo-web…, «directo» si no hay pista)
+//   via      -> cómo se ha sabido: «referente» (la cabecera Referer), «app» (navegador interno de LinkedIn, Facebook, Instagram…),
+//               «enlace-corto» (si entró por ivanlopezdiaz.com/x, /orcid…) o «ninguna»
+//   referente-> dominio exacto de procedencia, por si la fuente sale «otro»
+//   pagina   -> «es» o «en»
+// El Worker de m.ivanlopezdiaz.com añade además la red desde la que se conecta (universidad, medio, administración u operador).
+(function(){
+  try{if(sessionStorage.getItem("umami.llegada"))return;}catch(_){}
+  const FUENTES=[
+    // Apps de Android que envían «android-app://paquete» como referente
+    [/^com\.linkedin\.android$/,"linkedin"],[/^com\.twitter\.android$/,"x"],[/^com\.google\.android\.gm$/,"correo-web"],
+    [/^com\.google\.android\.googlequicksearchbox$/,"google"],[/^org\.telegram\./,"telegram"],[/^com\.(facebook|instagram)\./,"facebook"],
+    [/(^|\.)scholar\.google\./,"scholar"],[/^google\.[a-z.]+$/,"google"],[/(^|\.)bing\.com$/,"bing"],[/duckduckgo\.com$/,"duckduckgo"],
+    [/(^|\.)yahoo\./,"yahoo"],[/(^|\.)ecosia\.org$/,"ecosia"],[/(^|\.)qwant\.com$/,"qwant"],[/(^|\.)yandex\./,"yandex"],
+    [/(^|\.)(x|twitter)\.com$|^t\.co$/,"x"],[/(^|\.)linkedin\.com$|^lnkd\.in$/,"linkedin"],[/(^|\.)bsky\.app$/,"bluesky"],
+    [/(^|\.)facebook\.com$|^fb\.me$/,"facebook"],[/(^|\.)instagram\.com$/,"instagram"],[/(^|\.)threads\.net$/,"threads"],
+    [/(^|\.)whatsapp\.com$/,"whatsapp"],[/(^|\.)telegram\.org$|^t\.me$/,"telegram"],[/(^|\.)reddit\.com$/,"reddit"],
+    [/(^|\.)orcid\.org$/,"orcid"],[/(^|\.)researchgate\.net$/,"researchgate"],[/(^|\.)academia\.edu$/,"academia"],
+    [/(^|\.)eltableropol\.es$/,"eltablero"],[/(^|\.)igadi\.gal$/,"igadi"],[/(^|\.)uam\.es$/,"uam"],
+    [/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/,"ia"],
+    [/mail\.google\.com$|outlook\.(live|office|office365)\.com$|mail\.yahoo\.|webmail|correo|mail\./,"correo-web"],
+    [/(^|\.)(doi\.org|dialnet\.unirioja\.es|redalyc\.org|scielo\.|semanticscholar\.org|ssrn\.com)$/,"academico"]
+  ];
+  const APPS=[[/LinkedInApp/i,"linkedin"],[/FBAN|FBAV|FB_IAB/,"facebook"],[/Instagram/,"instagram"],[/Twitter|TwitterAndroid/i,"x"],
+    [/Line\//,"line"],[/Telegram/i,"telegram"],[/Threads/i,"threads"],[/GSA\//,"google-app"]];
+  const CORTOS=["x","linkedin","orcid","scholar","researchgate","academia","uam","correo","tablero","igadi"];
+  let fuente="directo",via="ninguna",ref="";
+  try{
+    if(document.referrer){
+      const r=new URL(document.referrer);ref=r.hostname.replace(/^www\./,"");
+      if(r.hostname===location.hostname){
+        const c=r.pathname.split("/")[1];
+        if(CORTOS.indexOf(c)>=0){fuente=c==="tablero"?"eltablero":c;via="enlace-corto";}
+        else{fuente="interno";via="referente";}
+      }else{
+        fuente="otro";via="referente";
+        for(const [re,n] of FUENTES)if(re.test(ref)){fuente=n;break;}
+      }
+    }
+    if(fuente==="directo"){
+      const ua=navigator.userAgent||"";
+      for(const [re,n] of APPS)if(re.test(ua)){fuente=n;via="app";break;}
+    }
+  }catch(_){}
+  const datos={fuente,via,referente:ref||"ninguno",pagina:EN?"en":"es"};
+  let n=0;
+  (function enviar(){
+    if(window.umami&&window.umami.track){
+      window.umami.track("llegada",datos);
+      try{sessionStorage.setItem("umami.llegada","1");}catch(_){}
+    }else if(++n<40)setTimeout(enviar,250); // espera hasta 10 s a que cargue el script de Umami
+  })();
+})();
 }
