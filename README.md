@@ -97,6 +97,18 @@ A partir de ahí Umami no cuenta tus visitas en ese navegador. Para deshacerlo: 
 
 Cada carpeta `x/`, `linkedin/`, `orcid/`, `scholar/`, `researchgate/`, `academia/`, `uam/`, `correo/`, `tablero/` e `igadi/` tiene una página que envía a Umami el evento `origen-<sitio>` (por ejemplo `origen-orcid`) y lleva al momento a la portada. En el perfil se ve una dirección corta (`ivanlopezdiaz.com/orcid`) y en Umami, en «Events», se ve de dónde llegó cada visita. Se usa un evento en vez de `?utm_` porque muchos bloqueadores borran esos parámetros. Para añadir otro sitio, copia una carpeta y cambia el nombre del evento en su `index.html`.
 
+### De dónde llega cada visita sin enlaces distintos (evento `llegada`)
+
+Además, cualquier visita (con enlace corto o con el normal `ivanlopezdiaz.com`) envía una vez por pestaña el evento `llegada`, con estos datos:
+
+- `fuente`: sitio de procedencia ya agrupado: `google`, `scholar`, `bing`, `x`, `linkedin`, `facebook`, `instagram`, `bluesky`, `orcid`, `researchgate`, `academia`, `eltablero`, `igadi`, `uam`, `correo-web` (Gmail, Outlook…), `ia` (ChatGPT, Perplexity…), `academico` (DOI, Dialnet…), `otro`, `interno` o `directo` (sin ninguna pista).
+- `via`: cómo se ha sabido: `referente` (el navegador dice de qué página viene), `app` (navegador interno de LinkedIn, Facebook, Instagram…), `enlace-corto` (entró por `/x`, `/orcid`…) o `ninguna`.
+- `referente`: dominio exacto de procedencia (útil cuando `fuente` es `otro`).
+- `pagina`: `es` o `en`.
+- `red` y `tipo_red`: los añade el Worker de `m.ivanlopezdiaz.com` con la organización dueña de la red desde la que se conecta (por ejemplo una universidad, RedIRIS o Telefónica) y su tipo: `universidad`, `administracion`, `medio`, `nube` u `operador`. No identifica a personas.
+
+En Umami: «Events» → evento `llegada` → pestaña de propiedades. Límite: si la persona llega escribiendo la dirección, desde un PDF o desde una app que no dice su nombre (WhatsApp, X en el móvil a veces), sale `directo`.
+
 ### Enlaces con UTM
 
 Para saber de dónde llega la gente, pon en cada sitio un enlace propio. Umami los agrupa en el apartado «UTM». Usa siempre los mismos nombres, en minúscula.
