@@ -7,13 +7,13 @@ const EN=document.documentElement.lang==="en";
 // Textos que genera el script, en los dos idiomas
 const TX=EN?{
   src:{tab:"El Tablero Político",iga:"IGADI",x:"X",fc:"Fundación Carolina",med:"In the media",aca:"Academia"},
-  cong:"Conference",more:"See more",years:"Choose year",nodate:"[date missing]",
+  cong:"Conference",more:"See more",years:"Choose year",all:"All",nodate:"[date missing]",
   months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sept","Oct","Nov","Dec"],
   langs:{es:"in Spanish",gl:"in Galician",pt:"in Portuguese"},
   countries:{es:"Spain",ar:"Argentina",uy:"Uruguay",br:"Brazil",pe:"Peru",co:"Colombia",ve:"Venezuela",cr:"Costa Rica",in:"India",eu:"European Union",jp:"Japan",bo:"Bolivia"}
 }:{
   src:{tab:"El Tablero Político",iga:"IGADI",x:"X",fc:"Fundación Carolina",med:"En medios",aca:"Academia"},
-  cong:"Congreso",more:"Ver más",years:"Elegir año",nodate:"[falta la fecha]",
+  cong:"Congreso",more:"Ver más",years:"Elegir año",all:"Todos",nodate:"[falta la fecha]",
   months:["ene.","feb.","mar.","abr.","mayo","jun.","jul.","ago.","sept.","oct.","nov.","dic."],
   langs:{},
   countries:{es:"España",ar:"Argentina",uy:"Uruguay",br:"Brasil",pe:"Perú",co:"Colombia",ve:"Venezuela",cr:"Costa Rica",in:"India",eu:"Unión Europea",jp:"Japón",bo:"Bolivia"}
@@ -26,18 +26,18 @@ const acad=ACAD,media=MEDIA,conf=CONF;
 
 const CN=TX.countries;
 const FL={
-es:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.es+'"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg>',
-ar:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.ar+'"><rect width="3" height="2" fill="#74acdf"/><rect y=".667" width="3" height=".667" fill="#fff"/><circle cx="1.5" cy="1" r=".2" fill="#f6b40e"/></svg>',
-uy:'<svg class="flag" viewBox="0 0 27 18" aria-label="'+CN.uy+'"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116"/></svg>',
-br:'<svg class="flag" viewBox="0 0 20 14" aria-label="'+CN.br+'"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.7 18.3 7 10 12.3 1.7 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>',
-bo:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.bo+'"><rect width="3" height="2" fill="#007934"/><rect width="3" height="1.333" fill="#f9e300"/><rect width="3" height=".667" fill="#d52b1e"/></svg>',
-pe:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.pe+'"><rect width="3" height="2" fill="#d91023"/><rect x="1" width="1" height="2" fill="#fff"/></svg>',
-co:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.co+'"><rect width="3" height="2" fill="#ce1126"/><rect width="3" height="1.5" fill="#003893"/><rect width="3" height="1" fill="#fcd116"/></svg>',
-ve:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.ve+'"><rect width="3" height="2" fill="#cf142b"/><rect width="3" height="1.333" fill="#00247d"/><rect width="3" height=".667" fill="#ffcc00"/><g fill="#fff">'+Array.from({length:8},(_,k)=>{const t=Math.PI*(0.15+0.7*k/7);return `<circle cx="${(1.5-0.42*Math.cos(t)).toFixed(3)}" cy="${(1.18-0.42*Math.sin(t)).toFixed(3)}" r=".045"/>`}).join("")+'</g></svg>',
-cr:'<svg class="flag" viewBox="0 0 10 6" aria-label="'+CN.cr+'"><rect width="10" height="6" fill="#002b7f"/><rect y="1" width="10" height="4" fill="#fff"/><rect y="2" width="10" height="2" fill="#ce1126"/></svg>',
-in:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.in+'"><rect width="3" height="2" fill="#138808"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#ff9933"/><circle cx="1.5" cy="1" r=".25" fill="none" stroke="#000080" stroke-width=".05"/></svg>',
-eu:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.eu+'"><rect width="3" height="2" fill="#003399"/><g fill="#ffcc00">'+Array.from({length:12},(_,k)=>`<circle cx="${(1.5+0.6*Math.sin(k*Math.PI/6)).toFixed(3)}" cy="${(1-0.6*Math.cos(k*Math.PI/6)).toFixed(3)}" r=".07"/>`).join("")+'</g></svg>',
-jp:'<svg class="flag" viewBox="0 0 3 2" aria-label="'+CN.jp+'"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#bc002d"/></svg>'
+es:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.es+'"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg>',
+ar:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.ar+'"><rect width="3" height="2" fill="#74acdf"/><rect y=".667" width="3" height=".667" fill="#fff"/><circle cx="1.5" cy="1" r=".2" fill="#f6b40e"/></svg>',
+uy:'<svg class="flag" role="img" viewBox="0 0 27 18" aria-label="'+CN.uy+'"><rect width="27" height="18" fill="#fff"/><g fill="#0038a8"><rect y="2" width="27" height="2"/><rect y="6" width="27" height="2"/><rect y="10" width="27" height="2"/><rect y="14" width="27" height="2"/></g><rect width="10" height="10" fill="#fff"/><circle cx="5" cy="5" r="2.6" fill="#fcd116"/></svg>',
+br:'<svg class="flag" role="img" viewBox="0 0 20 14" aria-label="'+CN.br+'"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.7 18.3 7 10 12.3 1.7 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>',
+bo:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.bo+'"><rect width="3" height="2" fill="#007934"/><rect width="3" height="1.333" fill="#f9e300"/><rect width="3" height=".667" fill="#d52b1e"/></svg>',
+pe:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.pe+'"><rect width="3" height="2" fill="#d91023"/><rect x="1" width="1" height="2" fill="#fff"/></svg>',
+co:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.co+'"><rect width="3" height="2" fill="#ce1126"/><rect width="3" height="1.5" fill="#003893"/><rect width="3" height="1" fill="#fcd116"/></svg>',
+ve:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.ve+'"><rect width="3" height="2" fill="#cf142b"/><rect width="3" height="1.333" fill="#00247d"/><rect width="3" height=".667" fill="#ffcc00"/><g fill="#fff">'+Array.from({length:8},(_,k)=>{const t=Math.PI*(0.15+0.7*k/7);return `<circle cx="${(1.5-0.42*Math.cos(t)).toFixed(3)}" cy="${(1.18-0.42*Math.sin(t)).toFixed(3)}" r=".045"/>`}).join("")+'</g></svg>',
+cr:'<svg class="flag" role="img" viewBox="0 0 10 6" aria-label="'+CN.cr+'"><rect width="10" height="6" fill="#002b7f"/><rect y="1" width="10" height="4" fill="#fff"/><rect y="2" width="10" height="2" fill="#ce1126"/></svg>',
+in:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.in+'"><rect width="3" height="2" fill="#138808"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#ff9933"/><circle cx="1.5" cy="1" r=".25" fill="none" stroke="#000080" stroke-width=".05"/></svg>',
+eu:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.eu+'"><rect width="3" height="2" fill="#003399"/><g fill="#ffcc00">'+Array.from({length:12},(_,k)=>`<circle cx="${(1.5+0.6*Math.sin(k*Math.PI/6)).toFixed(3)}" cy="${(1-0.6*Math.cos(k*Math.PI/6)).toFixed(3)}" r=".07"/>`).join("")+'</g></svg>',
+jp:'<svg class="flag" role="img" viewBox="0 0 3 2" aria-label="'+CN.jp+'"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#bc002d"/></svg>'
 };
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Campo en el idioma de la página: en inglés usa «campo_en» si existe
@@ -56,29 +56,43 @@ const by=a=>a.slice().sort((x,y)=>key(y).localeCompare(key(x)));
 const plain=(list,fn)=>`<ul class="idx">${list.slice(0,5).map(fn).join("")}</ul>`+(list.length>5?`<details class="more"><summary>${TX.more}</summary><ul class="idx">${list.slice(5).map(fn).join("")}</ul></details>`:"");
 // Pestañas por año (Academia, Congresos y Divulgación): al pulsar un año se ven solo sus entradas
 const yearSel={};
-const tabsByYear=(id,list,fn)=>{
+// Pestañas por año (Academia, Congresos y Divulgación) y una última, «Todos», con la lista completa.
+// soloEnlazar: la lista ya viene escrita en el HTML (scripts/prerender.js); solo se conectan los botones.
+const tabsByYear=(id,list,fn,soloEnlazar)=>{
 const el=document.getElementById(id);
 const ys=[...new Set(list.map(i=>key(i).slice(0,4)))];
-if(!ys.includes(yearSel[id]))yearSel[id]=ys[0];
+if(yearSel[id]!=="todos"&&!ys.includes(yearSel[id]))yearSel[id]=ys[0];
 const sel=yearSel[id];
-el.innerHTML=`<div class="filters years" role="group" aria-label="${TX.years}">${ys.map(y=>`<button type="button" data-y="${esc(y)}" aria-pressed="${y===sel}">${esc(y)}</button>`).join("")}</div>`+plain(list.filter(i=>key(i).startsWith(sel)),fn);
-el.querySelectorAll("button[data-y]").forEach(b=>b.addEventListener("click",()=>{yearSel[id]=b.dataset.y;tabsByYear(id,list,fn)}));
+if(!soloEnlazar)el.innerHTML=`<div class="filters years" role="group" aria-label="${TX.years}">${ys.map(y=>`<button type="button" data-y="${esc(y)}" aria-pressed="${y===sel}">${esc(y)}</button>`).join("")}<button type="button" data-y="todos" aria-pressed="${sel==="todos"}">${TX.all}</button></div>`+plain(sel==="todos"?list:list.filter(i=>key(i).startsWith(sel)),fn);
+// Un solo manejador por lista (se sustituye, no se acumula), con los datos más recientes
+el.onclick=e=>{const b=e.target.closest&&e.target.closest("button[data-y]");if(!b)return;yearSel[id]=b.dataset.y;tabsByYear(id,list,fn);};
 };
 
-const render=()=>{
+// Pinta las cinco listas. Con soloEnlazar=true (primera carga, listas ya escritas en el HTML por el proceso diario)
+// no se toca lo que se ve: así no aparece un instante la copia de respaldo de data/listas.js, que puede ser más antigua.
+const render=soloEnlazar=>{
 const div=by(items.filter(i=>i.s!=="med"));
 const med=by(media.concat(items.filter(i=>i.s==="med")));
 // Lo último: las 5 cosas más recientes de todas las secciones (divulgación, medios, academia y congresos), de más a menos reciente
 const cf=conf.map(i=>({s:"cong",d:i.d,o:TX.cong,t:i.t,t_en:i.t_en,p:i.p,p_en:i.p_en,c:i.c,u:""}));
+if(!soloEnlazar){
 document.getElementById("list-latest").innerHTML=by(div.filter(i=>i.s!=="x").concat(med.filter(i=>i.d),acad,cf)).slice(0,5).map(i=>row(i)).join("");
-tabsByYear("list-acad",by(acad),i=>row(i,true,true));
-tabsByYear("list-conf",by(conf),crow);
 document.getElementById("list-media").innerHTML=plain(med,i=>row(i));
-tabsByYear("list-feed",div,i=>row(i,true,true));
+}
+tabsByYear("list-acad",by(acad),i=>row(i,true,true),soloEnlazar);
+tabsByYear("list-conf",by(conf),crow,soloEnlazar);
+tabsByYear("list-feed",div,i=>row(i,true,true),soloEnlazar);
 };
-render();
-fetch(new URL("data/feed.json",ROOT),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-if(Array.isArray(j.items)&&j.items.length){items=j.items;render();}
+const pre=(document.getElementById("list-latest").querySelectorAll("li")||[]).length>0;
+render(pre);
+// Cronología al día (data/feed.json). Si la lista escrita en el HTML ya incluye la pieza más reciente, no se repinta
+// (solo se actualizan los datos de las pestañas); si no, el HTML es de un día anterior y se repinta.
+fetch(new URL("data/feed.json",ROOT)).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+if(!Array.isArray(j.items)||!j.items.length)return;
+items=j.items;
+const nueva=by(items.filter(i=>i.s!=="x"&&i.s!=="med"&&i.u))[0];
+const alDia=pre&&nueva&&document.getElementById("list-feed").innerHTML.indexOf(esc(nueva.u))>=0;
+render(alDia);
 }).catch(()=>{});
 
 // Menú: desplazamiento suave descontando la barra fija
@@ -118,7 +132,10 @@ document.addEventListener("click",e=>{
     const s2=el.closest("section[id],div.block[id]");path="ver-mas-"+(s2?(SEC[s2.id]||s2.id):"");
   }
   if(path&&window.umami&&window.umami.track){
-    window.umami.track(path.slice(0,50),{idioma:EN?"en":"es",texto:ttl});
+    // «lugar»: dónde estaba el enlace (portada, contacto, medios…), para saber qué botones se usan
+    const lg0=el.dataset&&el.dataset.lugar,sec0=el.closest("header[id],section[id],div.block[id],footer,nav");
+    const lugar=lg0||(sec0?(sec0.id?(SEC[sec0.id]||sec0.id):sec0.tagName.toLowerCase()):"");
+    window.umami.track(path.slice(0,50),{idioma:EN?"en":"es",texto:ttl,lugar:lugar});
     // Además, un evento por tipo de contenido para los objetivos de Umami:
     // abre-publicacion (Academia), abre-divulgacion, abre-medio (En medios), abre-ultimo (Lo último).
     if(path.indexOf("enlace-")===0){
@@ -128,6 +145,34 @@ document.addEventListener("click",e=>{
     }
   }
 },true);
+
+// Botón «Copiar» junto al correo: copia la dirección (útil si no hay programa de correo) y lo cuenta como «copia-correo».
+document.querySelectorAll("button.copy").forEach(b=>{
+  const txt=b.textContent;
+  b.addEventListener("click",()=>{
+    const a=b.parentNode.querySelector('a[href^="mailto:"]');if(!a)return;
+    const dir=a.getAttribute("href").replace(/^mailto:/,"");
+    const hecho=()=>{b.textContent=b.dataset.copiado||"OK";setTimeout(()=>{b.textContent=txt},2000);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(dir).then(hecho,()=>{});
+    else{const r=document.createRange();r.selectNodeContents(a);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{document.execCommand("copy");hecho();}catch(_){}}
+    if(window.umami&&window.umami.track)window.umami.track("copia-correo",{idioma:EN?"en":"es"});
+  });
+});
+
+// Menú: marca la sección que se está leyendo (aria-current y subrayado), para saber dónde se está en la página.
+if("IntersectionObserver" in window){
+  const enl={};document.querySelectorAll('nav ul a[href^="#"]').forEach(a=>{enl[a.getAttribute("href").slice(1)]=a;});
+  const vis=new Map();
+  const io2=new IntersectionObserver(es=>{
+    es.forEach(x=>vis.set(x.target.id,x.isIntersecting));
+    let act=null;document.querySelectorAll("main [id]").forEach(s=>{if(!act&&vis.get(s.id)&&enl[s.id])act=s.id;});
+    Object.keys(enl).forEach(k=>{if(k===act)enl[k].setAttribute("aria-current","location");else enl[k].removeAttribute("aria-current");});
+    // En el móvil el menú se desplaza en horizontal: deja a la vista el apartado activo
+    const ul=document.querySelector("nav ul");
+    if(act&&ul&&ul.scrollWidth>ul.clientWidth){const l=enl[act];ul.scrollTo({left:Math.max(0,l.offsetLeft-ul.offsetLeft-24),behavior:"smooth"});}
+  },{rootMargin:"-45% 0px -50% 0px"});
+  Object.keys(enl).forEach(k=>{const s=document.getElementById(k);if(s)io2.observe(s);});
+}
 
 // Umami: secciones leídas. Cuenta «lee-<sección>» cuando una sección ocupa el centro de la pantalla
 // durante 10 segundos seguidos (una vez por visita). En inglés usa los mismos nombres que en español.
