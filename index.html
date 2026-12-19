@@ -26,6 +26,8 @@
 <link rel="alternate" hreflang="x-default" href="https://ivanlopezdiaz.com/">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+  <!-- Excluir visitas propias: abrir ?nomedir una vez en cada navegador (?medir lo deshace). Umami respeta localStorage "umami.disabled". -->
+  <script>(function(){try{var q=new URLSearchParams(location.search),m=null;if(q.has("nomedir")){localStorage.setItem("umami.disabled","1");m="Este navegador ya no cuenta en las estadísticas.";}else if(q.has("medir")){localStorage.removeItem("umami.disabled");m="Este navegador vuelve a contar en las estadísticas.";}if(m){history.replaceState(null,"",location.pathname+location.hash);document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.textContent=m;d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#111;color:#fff;padding:.7rem 1rem;border-radius:.5rem;font:15px/1.3 system-ui,sans-serif;z-index:9999";document.body.appendChild(d);setTimeout(function(){d.remove();},5000);});}}catch(e){}})();</script>
   <script defer src="https://m.ivanlopezdiaz.com/p.js" data-host-url="https://m.ivanlopezdiaz.com" data-website-id="9edfda19-fd0e-4f07-9cf9-3fc1280a53dc" data-domains="ivanlopezdiaz.com"></script>
 </head>
 <body>
