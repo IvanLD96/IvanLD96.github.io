@@ -113,6 +113,29 @@ document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
 // Nombres de sección comunes a las dos páginas (la inglesa usa ids en inglés)
 const SEC={top:"inicio",latest:"ultimo",publications:"academia",conferences:"congresos",analysis:"divulgacion",media:"medios",contact:"contacto"};
 
+// Procedencia de la visita (fuente y vía), la misma que envía el evento «llegada» (ver al final).
+// Se añade a las conversiones (CV, correo, abrir publicaciones…) para saber qué canal trae a gente que hace algo.
+// El Worker de m.ivanlopezdiaz.com les añade además la red (red y tipo_red), como a «llegada».
+function procedencia(){
+  try{const v=JSON.parse(sessionStorage.getItem("umami.procedencia")||"{}");if(v.fuente)return {fuente:v.fuente,via:v.via};}catch(_){}
+  return {fuente:"desconocida",via:"desconocida"};
+}
+const CONVERSION=/^(descarga-cv|correo|copia-correo|abre-)/;
+
+// Visita destacada: una vez por visita y motivo envía «visita-destacada» cuando alguien
+//   - lee al menos dos secciones además de la portada (motivo «lectura»),
+//   - descarga el CV (motivo «cv») o
+//   - pulsa o copia el correo (motivo «contacto»).
+// El Worker decide si avisa por correo: solo si la red es de una universidad, un medio o un organismo público.
+function leidas(){try{return JSON.parse(sessionStorage.getItem("umami.leidas")||"[]");}catch(_){return [];}}
+function destacar(motivo){
+  if(!(window.umami&&window.umami.track))return;
+  let hechos=[];try{hechos=JSON.parse(sessionStorage.getItem("umami.destacada")||"[]");}catch(_){}
+  if(hechos.indexOf(motivo)>=0)return;
+  hechos.push(motivo);try{sessionStorage.setItem("umami.destacada",JSON.stringify(hechos));}catch(_){}
+  window.umami.track("visita-destacada",Object.assign({motivo:motivo,secciones:leidas().join(",")||"ninguna",pagina:EN?"en":"es"},procedencia()));
+}
+
 // Estadísticas (Umami): cuenta como «eventos» las descargas del CV, los clics en el correo y en los enlaces,
 // el cambio de idioma, los clics en el menú superior, los botones de año y «Ver más». El idioma de la página va como dato aparte.
 document.addEventListener("click",e=>{
@@ -135,13 +158,15 @@ document.addEventListener("click",e=>{
     // «lugar»: dónde estaba el enlace (portada, contacto, medios…), para saber qué botones se usan
     const lg0=el.dataset&&el.dataset.lugar,sec0=el.closest("header[id],section[id],div.block[id],footer,nav");
     const lugar=lg0||(sec0?(sec0.id?(SEC[sec0.id]||sec0.id):sec0.tagName.toLowerCase()):"");
-    window.umami.track(path.slice(0,50),{idioma:EN?"en":"es",texto:ttl,lugar:lugar});
+    const ext=CONVERSION.test(path)?procedencia():{};
+    window.umami.track(path.slice(0,50),Object.assign({idioma:EN?"en":"es",texto:ttl,lugar:lugar},ext));
+    if(path==="descarga-cv")destacar("cv");else if(path==="correo")destacar("contacto");
     // Además, un evento por tipo de contenido para los objetivos de Umami:
     // abre-publicacion (Academia), abre-divulgacion, abre-medio (En medios), abre-ultimo (Lo último).
     if(path.indexOf("enlace-")===0){
       const sb=el.closest("section[id],div.block[id]"),sid=sb?(SEC[sb.id]||sb.id):"";
       const tipo={academia:"abre-publicacion",divulgacion:"abre-divulgacion",medios:"abre-medio",ultimo:"abre-ultimo"}[sid];
-      if(tipo)window.umami.track(tipo,{idioma:EN?"en":"es",texto:ttl,destino:el.hostname.replace(/^www\./,"")});
+      if(tipo)window.umami.track(tipo,Object.assign({idioma:EN?"en":"es",texto:ttl,destino:el.hostname.replace(/^www\./,"")},procedencia()));
     }
   }
 },true);
@@ -155,7 +180,7 @@ document.querySelectorAll("button.copy").forEach(b=>{
     const hecho=()=>{b.textContent=b.dataset.copiado||"OK";setTimeout(()=>{b.textContent=txt},2000);};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(dir).then(hecho,()=>{});
     else{const r=document.createRange();r.selectNodeContents(a);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{document.execCommand("copy");hecho();}catch(_){}}
-    if(window.umami&&window.umami.track)window.umami.track("copia-correo",{idioma:EN?"en":"es"});
+    if(window.umami&&window.umami.track){window.umami.track("copia-correo",Object.assign({idioma:EN?"en":"es"},procedencia()));destacar("contacto");}
   });
 });
 
@@ -184,6 +209,9 @@ if("IntersectionObserver" in window){
       if(!tm[id])tm[id]=setTimeout(()=>{
         io.unobserve(el);
         if(window.umami&&window.umami.track)window.umami.track("lee-"+id,{idioma:EN?"en":"es"});
+        // Secciones leídas en esta visita; con dos o más además de la portada, cuenta como visita destacada
+        const ls=leidas();if(ls.indexOf(id)<0){ls.push(id);try{sessionStorage.setItem("umami.leidas",JSON.stringify(ls));}catch(_){}}
+        if(ls.filter(x=>x!=="inicio").length>=2)destacar("lectura");
       },10000);
     }else{clearTimeout(tm[id]);tm[id]=null;}
   }),{rootMargin:"-40% 0px -40% 0px"});
@@ -215,7 +243,7 @@ if("IntersectionObserver" in window){
 //   pagina   -> «es» o «en»
 // El Worker de m.ivanlopezdiaz.com añade además la red desde la que se conecta (universidad, medio, administración u operador).
 (function(){
-  try{if(sessionStorage.getItem("umami.llegada"))return;}catch(_){}
+  try{if(sessionStorage.getItem("umami.llegada")&&sessionStorage.getItem("umami.procedencia"))return;}catch(_){}
   const FUENTES=[
     // Apps de Android que envían «android-app://paquete» como referente
     [/^com\.linkedin\.android$/,"linkedin"],[/^com\.twitter\.android$/,"x"],[/^com\.google\.android\.gm$/,"correo-web"],
@@ -253,6 +281,9 @@ if("IntersectionObserver" in window){
     }
   }catch(_){}
   const datos={fuente,via,referente:ref||"ninguno",pagina:EN?"en":"es"};
+  // Se guarda ya (sin esperar a Umami) para que las conversiones de esta visita lleven la procedencia
+  try{sessionStorage.setItem("umami.procedencia",JSON.stringify({fuente,via}));}catch(_){}
+  try{if(sessionStorage.getItem("umami.llegada"))return;}catch(_){} // visitas abiertas antes de este cambio: ya se envió «llegada»
   let n=0;
   (function enviar(){
     if(window.umami&&window.umami.track){
