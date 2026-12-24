@@ -20,6 +20,7 @@ const ACAD=[
 // Medios. o: medio; p: «Entrevista de…» (si me entrevistan) / «Reportaje de…» (si solo me citan)
 // f: logo del medio, el nombre del archivo en img/medios/ sin «.png» (por ejemplo f:"elmundo"). Si no lo pones, sale solo el nombre
 const MEDIA=[
+  {s:"med",l:"es",d:"2026-12-10",o:"Guajira News",t:"El voto que cierra la puerta",p:"Columna de Abel Antonio Medina Sierra",p_en:"Column by Abel Antonio Medina Sierra",u:"https://guajiranews.com/destacadas/el-voto-que-cierra-la-puerta/"},
 {s:"med",l:"es",d:"2026-11-29",o:"El Mundo",f:"elmundo",t:"El voto dividido de la disidencia chavista en Madrid: «Somos los inmigrantes que más cotizan a la seguridad social»",p:"Reportaje de Juan Diego Madueño",p_en:"Report by Juan Diego Madueño",u:"https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b17f6fc6c83a4658b458b.html"},
 {s:"med",l:"es",d:"2026-11-27",o:"20minutos",f:"20minutos",t:"Sánchez «aprendió la lección» y Feijóo fue «presidenciable»: los politólogos analizan las actuaciones de los 4 candidatos en el debate",p:"Entrevista de Jacobo Alcutén",p_en:"Interview by Jacobo Alcutén",u:"https://www.20minutos.es/nacional/sanchez-aprendio-leccion-feijoo-fue-presidenciable-los-politologos-analizan-las-actuaciones-los-4-candidatos-debate_7066590_0.html"},
 {s:"med",l:"es",d:"2026-11-23",o:"El Folio",f:"elfolio",t:"El voto latinoamericano podría decidir tres escaños el 29N",p:"Reportaje de Alessandro Elia",p_en:"Report by Alessandro Elia",u:"https://elfolio.es/voto-latinoamericano-elecciones-generales-29n/"},
