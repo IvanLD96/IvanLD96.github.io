@@ -73,10 +73,10 @@ el.onclick=e=>{const b=e.target.closest&&e.target.closest("button[data-y]");if(!
 const render=soloEnlazar=>{
 const div=by(items.filter(i=>i.s!=="med"));
 const med=by(media.concat(items.filter(i=>i.s==="med")));
-// Lo último: las 5 cosas más recientes de todas las secciones (divulgación, medios, academia y congresos), de más a menos reciente
+// Lo último: las 7 cosas más recientes de todas las secciones (divulgación, medios, academia y congresos), de más a menos reciente
 const cf=conf.map(i=>({s:"cong",d:i.d,o:TX.cong,t:i.t,t_en:i.t_en,p:i.p,p_en:i.p_en,c:i.c,u:""}));
 if(!soloEnlazar){
-document.getElementById("list-latest").innerHTML=by(div.filter(i=>i.s!=="x").concat(med.filter(i=>i.d),acad,cf)).slice(0,5).map(i=>row(i)).join("");
+document.getElementById("list-latest").innerHTML=by(div.filter(i=>i.s!=="x").concat(med.filter(i=>i.d),acad,cf)).slice(0,7).map(i=>row(i)).join("");
 document.getElementById("list-media").innerHTML=plain(med,i=>row(i));
 }
 tabsByYear("list-acad",by(acad),i=>row(i,true,true),soloEnlazar);
