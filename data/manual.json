@@ -2,6 +2,14 @@
  "_nota": "Entradas añadidas a mano. El script las mezcla siempre con lo que descarga. Añade aquí las piezas que no salgan en ningún RSS. Campos: s (tab, iga o x), d (AAAA-MM-DD), t (título), u (enlace), p (subtítulo opcional).",
  "items": [
   {
+   "s": "tab",
+   "d": "2026-12-29",
+   "t": "Las elecciones de 2027 que definirán el mundo",
+   "u": "https://eltableropol.es/las-elecciones-de-2027-que-definiran-el-mundo/",
+   "p": "Artículo colectivo – Polonia: Tusk ante la prueba de las urnas",
+   "p_en": "Collective article – Polonia: Tusk ante la prueba de las urnas"
+  },
+  {
    "s": "iga",
    "d": "2026-12-12",
    "t": "A unión aduaneira a debate – 69ª Cumio de presidentes do Mercosur en Montevideo",
